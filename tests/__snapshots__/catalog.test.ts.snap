@@ -1,0 +1,170 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`enums > keeps the values of the backend 1`] = `
+{
+  "ADMISSION_TYPES": [
+    "internal",
+    "panhellenic",
+    "external",
+  ],
+  "AGENT_TYPES": [
+    "parent",
+    "child",
+  ],
+  "AGE_GROUPS": [
+    "up_to_25",
+    "over_25",
+  ],
+  "APPLICANT_STATUSES": [
+    "Pending",
+    "Rejected",
+    "Accepted",
+  ],
+  "APPLICATION_STATUSES": [
+    "Draft",
+    "Finalized",
+  ],
+  "ATTENDANCE_MODES": [
+    "full_time",
+    "part_time",
+    "undetermined",
+  ],
+  "BACHELOR_TYPES": [
+    "bsc",
+    "ba",
+    "bba",
+    "llb",
+    "bed",
+    "beng",
+    "integrated_master",
+    "other",
+  ],
+  "DEGREE_TYPES": [
+    "High School",
+    "BSc",
+    "MSc",
+    "PhD",
+  ],
+  "DOCUMENT_SOURCES": [
+    "upload",
+    "profile",
+  ],
+  "DOCUMENT_TYPE_CATEGORIES": [
+    "academic",
+    "professional",
+    "language",
+    "general",
+  ],
+  "DOCUMENT_UPLOAD_CONTEXTS": [
+    "call_requirement",
+    "secretary_request",
+    "voluntary",
+  ],
+  "EXTRA_FIELD_DATA_TYPES": [
+    "text",
+    "number",
+    "date",
+    "boolean",
+    "select",
+  ],
+  "EXTRA_FIELD_PRESETS": [
+    "greek_only",
+    "latin_only",
+    "digits",
+  ],
+  "GENDERS": [
+    "Male",
+    "Female",
+    "Other",
+    "Not given",
+  ],
+  "LANGUAGES": [
+    "Greek",
+    "English",
+    "French",
+    "German",
+    "Italian",
+    "Russian",
+    "Turkish",
+    "Spanish",
+  ],
+  "MASTER_TYPES": [
+    "msc",
+    "ma",
+    "mba",
+    "llm",
+    "med",
+    "other",
+  ],
+  "PROGRAMME_API_TYPES": [
+    "Master",
+    "Bachelor",
+    "Short Term",
+  ],
+  "PROGRAMME_ROUTE_TYPES": [
+    "msc",
+    "bsc",
+    "short",
+  ],
+  "REFERENCE_STATUSES": [
+    "Pending",
+    "Rejected",
+    "Accepted",
+  ],
+  "RESTRICTION_MODES": [
+    "none",
+    "deny_list",
+    "allow_list",
+  ],
+  "SECRETARY_STATUSES": [
+    "Pending",
+    "Valid",
+    "Rejected",
+    "Accepted",
+    "Runner up",
+    "Canceled",
+    "Registered",
+  ],
+  "SHORT_TERM_TYPES": [
+    "Summer",
+    "Winter",
+  ],
+  "STUDENT_ORIGINS": [
+    "all",
+    "eu",
+    "non_eu",
+  ],
+  "STUDY_MODES": [
+    "In Person",
+    "Remotely",
+  ],
+  "TOPICS": [
+    "Agriculture",
+    "Arts",
+    "Economics Management",
+    "Education Sciences",
+    "Environmental Sciences",
+    "Foreign Languages",
+    "Health",
+    "Humanities",
+    "Law Sciences",
+    "Literature and Classics",
+    "Politics",
+    "Psychopedagogy",
+    "Science and Engineering",
+    "Social Sciences",
+    "Sports",
+    "Technology",
+    "Tourism Studies",
+  ],
+  "TUITION_FEE_PERIODS": [
+    "total",
+    "per_semester",
+    "per_year",
+  ],
+  "TUITION_FEE_STUDY_MODES": [
+    "full_time",
+    "part_time",
+  ],
+}
+`;

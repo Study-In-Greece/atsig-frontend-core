@@ -1,1 +1,116 @@
 # atsig-frontend-core
+
+The shared infrastructure of the AtSiG Vue frontends (applicant, secretary, evaluator):
+the API client and its errors, roles, safe redirects, the TanStack Query defaults, the
+enums of the APIs, the URL query of the lists, a few composables, and the generator of
+the API types. Only what is infrastructure, needed by
+more than one frontend and already proven in one of them. No UI components (yet).
+
+## Install
+
+```json
+"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.1.0"
+```
+
+npm builds the package on install (`prepare`). Peer dependencies: `axios ^1.13`,
+`vue ^3.5`, `@tanstack/vue-query ^5`, and `vue-router ^4.4` for `/router`. Tags have no `v` prefix; an upgrade is a new tag in
+the dependency of each frontend (one release, one bump per repo).
+
+## What's inside
+
+### `@atsig/frontend-core`
+
+- **Errors** — `ApiError` (`kind`, `status`, `detail`, `issues`, `retryable`),
+  `toApiError`, `isApiError`, `RequestOptions` / `requestConfig` (`silent` → no
+  `onError`, `signal`), `toErrorState` / `fromErrorState` (an error as plain data),
+  `apiErrorMessage(error, t)` (the API `detail` for request errors, otherwise the app's
+  `common.errors.<kind>` text).
+- **API client** — `createApiClient({ baseURL, getToken, refreshToken, onUnauthorized,
+onError })`: timeouts (30 s, 5 min for uploads and downloads), every error an
+  `ApiError`, one place for errors (`onUnauthorized` on 401, `onError` otherwise unless
+  `skipErrorHandling`, nothing for a cancelled request). With `refreshToken`, a 401
+  renews the session and sends the request once more before `onUnauthorized`.
+- **Roles** — `GROUPS` (the Keycloak group paths of `GroupEnum`, atsig-common),
+  `hasGroup` (the group or a child, never a substring), `hasAnyGroup` (roles add up).
+- **Redirects** — `toSafeInternalPath(raw, fallback)`: for every `next` or
+  `redirect_after_login` before it reaches the router.
+- **TanStack Query** — `createQueryClient({ server })` (retry twice only on network or
+  server errors, never on a server render; no refetch on focus by default), `STALE`,
+  `USER_LIST` (the lists of the user), `keepWithinScope`, and `defaultError: ApiError`
+  for every query and mutation.
+- **Enums of the APIs** — one list of values (`as const`, the options of a select) and
+  its type per backend enum, with the values and order of the backend:
+  `SECRETARY_STATUSES` / `SecretaryStatus`, `APPLICANT_STATUSES`, `ATTENDANCE_MODES`,
+  `GENDERS`, `PROGRAMME_API_TYPES`, `LANGUAGES`, `TOPICS`, ... (`src/enums.ts`).
+  `isOneOf(values, raw)` checks a raw value (e.g. of the URL). The labels are the
+  app's (i18n).
+- **Programme types** — `PROGRAMME_ROUTE_TYPES` (`msc`, `bsc`, `short`), `toApiType`,
+  `toRouteType`, `isProgrammeRouteType`.
+- **Academic years** — `academicYears({ before, after, now })` (in 2026:
+  `2025-2026`, `2026-2027`, `2027-2028`), `isAcademicYear`.
+- **Pagination** — `PaginationParams`, `PaginatedResponse<T>`, `SortOrder`,
+  `toTablePagination` / `fromTablePagination` (the `pagination` of a QTable, without
+  importing Quasar).
+
+#### Enums and the generated types
+
+The lists are written by hand from the backend; each app checks them against its
+generated types, so a change of an enum in the backend fails `vue-tsc` after
+`npm run gen:types`:
+
+```ts
+import { SECRETARY_STATUSES, type SameValues, type SecretaryStatus } from '@atsig/frontend-core'
+import type { components } from 'src/types/api/applications-api'
+
+type Api = components['schemas']
+export const enumChecks: [SameValues<SecretaryStatus, Api['SecretaryStatus']>] = [true]
+```
+
+A mismatch is a release of the core with the new values (and a `CHANGELOG.md` entry).
+
+### `@atsig/frontend-core/vue`
+
+`useFormSnapshot` (a form copies its data once), `useLoadState` (one state for several
+queries), `usePageLoad`, `useDateFormat(locale)`, `blobToFile`,
+`downloadFileFromBlob`, `getIframeUrlFromBlob`.
+
+### `@atsig/frontend-core/router`
+
+The filters and the pagination of a list live in the URL (needs `vue-router`, an
+optional peer dependency):
+
+- `parseQueryParam` (`string`, `number`, `boolean`, `array`, `numberArray`),
+  `QueryParser<T>`, `parseApiQuery(query, parsers, defaults)` (also for the `props` of
+  a route).
+- `useApiQuery(parsers, defaults, { base, leaveTo })` — `params` (filters and
+  pagination), `setFilter` / `setFilters` (back to page 1), `setPage`, `setLimit`,
+  `setPagination`, `removeArrayItem`, `clearAllFilters`, `hasActiveFilters`. Empty
+  values leave the URL. With `base` (a landing page) a filter change opens `leaveTo`.
+- `useTablePagination(params, total, setPagination)` — the `v-model:pagination` of a
+  QTable over the URL. The data come from a query keyed by `params`.
+
+### `atsig-gen-types`
+
+Writes the TypeScript types of the APIs from their OpenAPI documents. The app has
+`atsig-types.config.json`:
+
+```json
+{ "out": "src/types/api", "baseUrl": "http://localhost:8000", "apis": ["programmes-api"] }
+```
+
+and a script `"gen:types": "atsig-gen-types"`, run with the dev stack up. The files are
+committed with the app; run it again after a change of an API schema. They are written
+in the app's prettier style; generated code is not linted, so the app's
+`eslint.config.js` ignores the folder (`ignores: ['src/types/api/']`).
+
+## Develop
+
+```bash
+npm install          # also builds dist/
+npm test             # vitest: pure logic, no browser or network
+npm run lint && npm run typecheck && npm run build
+```
+
+Every change comes with its test and a `CHANGELOG.md` entry (Added / Fixed / Upgrade
+notes). Semver as atsig-common: patch = fixes, minor = new public API (backward
+compatible); a change of behaviour of an existing API is written in the changelog.

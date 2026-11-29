@@ -1,0 +1,71 @@
+{
+  "name": "@atsig/frontend-core",
+  "version": "0.1.0",
+  "description": "Shared infrastructure of the AtSiG Vue frontends: API client and errors, roles, safe redirects, TanStack Query defaults, enums of the APIs, small composables, the URL query of the lists and the OpenAPI type generator.",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": "github:Study-In-Greece/atsig-frontend-core",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./router": {
+      "types": "./dist/router/index.d.ts",
+      "import": "./dist/router/index.js"
+    }
+  },
+  "bin": {
+    "atsig-gen-types": "./bin/atsig-gen-types.mjs"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "prepare": "tsup",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@tanstack/vue-query": "^5.0.0",
+    "axios": "^1.13.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.4.0"
+  },
+  "dependencies": {
+    "openapi-typescript": "^7.10.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "@tanstack/vue-query": "^5.108.4",
+    "@types/node": "^22.0.0",
+    "axios": "^1.13.2",
+    "eslint": "^9.14.0",
+    "globals": "^15.12.0",
+    "prettier": "^3.3.3",
+    "tsup": "^8.5.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.40.0",
+    "vitest": "^3.2.0",
+    "vue": "^3.5.26",
+    "vue-router": "^4.6.5"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependenciesMeta": {
+    "vue-router": {
+      "optional": true
+    }
+  }
+}

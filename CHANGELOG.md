@@ -1,0 +1,50 @@
+# Changelog
+
+Tags have no `v` prefix. The frontends pin a tag in their `package.json`
+(`github:Study-In-Greece/atsig-frontend-core#<tag>`).
+
+## 0.1.0
+
+First release: the infrastructure of the applicant-frontend, unchanged, so the secretary
+and evaluator frontends can share it.
+
+### Added
+
+- Errors: `ApiError`, `toApiError`, `isApiError`, `requestConfig`, `toErrorState`,
+  `fromErrorState`, `apiErrorMessage`.
+- `createApiClient` with hooks for the token, the toast and the login. New and optional:
+  `refreshToken`, one retry of a request after a 401.
+- Roles: `GROUPS` (all the paths of `GroupEnum`), `hasGroup`, `hasAnyGroup`.
+  `toSafeInternalPath`.
+- TanStack Query: `createQueryClient`, `shouldRetry`, `STALE`, `USER_LIST`,
+  `keepWithinScope`, `defaultError: ApiError`.
+- `@atsig/frontend-core/vue`: `useFormSnapshot`, `useLoadState`, `usePageLoad`,
+  `useDateFormat(locale)`, file helpers (`blobToFile` takes an optional name).
+- Enums of applications-api and programmes-api as lists of values and types (the
+  values of the backend), `isOneOf`, `SameValues` (the check against the generated
+  types).
+- Programme types (`PROGRAMME_ROUTE_TYPES`, `toApiType`, `toRouteType`,
+  `isProgrammeRouteType`), `academicYears`, `isAcademicYear`.
+- Pagination types and `toTablePagination` / `fromTablePagination`.
+- `@atsig/frontend-core/router`: `parseQueryParam`, `parseApiQuery`, `useApiQuery`,
+  `useTablePagination`.
+- `atsig-gen-types`: the API types from the OpenAPI documents.
+
+### Upgrade notes
+
+- applicant-frontend: the modules it moves to the core keep their behaviour; its
+  per-request SSR parts (`getQueryClient`, `ssrContextOf`, `setSsrStatus`, the cookie
+  token) stay in the app and are passed as hooks. `useDateFormat` takes the locale
+  (the store's locale ref) instead of reading the store.
+- The app needs the i18n keys `common.errors.<kind>` for `apiErrorMessage`.
+- The enums differ from some lists of the apps, as the backend has them: `GENDERS`
+  has `Not given`, `ATTENDANCE_MODES` has `undetermined` (missing in the applicant),
+  `AgentType`, `DocumentSource` and `DocumentUploadContext` are string unions (the
+  secretary and evaluator have TypeScript `enum`s). A select built from a list shows
+  every value: hide one in the app if it is not offered.
+- `useApiQuery` (applicant): same behaviour; `setFilter` takes only a key of the
+  filters (was any string) and `setPagination` takes a `PaginationUpdate` (an
+  `undefined` key removes it from the URL).
+- secretary and evaluator: `useTableFilterSync` is replaced by `useApiQuery` with
+  `useTablePagination` (the fetch callback by a query), and the parsing in the route
+  `props` by `parseApiQuery`.
