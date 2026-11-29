@@ -3,6 +3,17 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.1.2
+
+### Changed
+
+- `vue-router` 5 is accepted as a peer (`^4.4.0 || ^5.0.0`), for the frontends on
+  `@quasar/app-vite` 3. The tests run with vue-router 5.
+
+### Upgrade notes
+
+- None: vue-router 4 is still accepted and the API did not change.
+
 ## 0.1.1
 
 ### Fixed

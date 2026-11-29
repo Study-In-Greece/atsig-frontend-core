@@ -13,7 +13,7 @@ more than one frontend and already proven in one of them. No UI components (yet)
 ```
 
 npm builds the package on install (`prepare`). Peer dependencies: `axios ^1.13`,
-`vue ^3.5`, `@tanstack/vue-query ^5`, and `vue-router ^4.4` for `/router`. Tags have no `v` prefix; an upgrade is a new tag in
+`vue ^3.5`, `@tanstack/vue-query ^5`, and `vue-router ^4.4 || ^5` for `/router`. Tags have no `v` prefix; an upgrade is a new tag in
 the dependency of each frontend (one release, one bump per repo).
 
 ## What's inside
