@@ -78,7 +78,7 @@ export function createApiClient(options: ApiClientOptions): AxiosInstance {
       if (apiError.kind === 'unauthorized') {
         if (options.refreshToken && config && !config[RETRIED]) {
           config[RETRIED] = true
-          let renewed = false
+          let renewed: boolean
           try {
             renewed = await options.refreshToken()
           } catch {

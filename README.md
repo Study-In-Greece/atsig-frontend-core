@@ -108,7 +108,7 @@ in the app's prettier style; generated code is not linted, so the app's
 ```bash
 npm install          # also builds dist/
 npm test             # vitest: pure logic, no browser or network
-npm run lint && npm run typecheck && npm run build
+npm run check && npm run typecheck && npm run build   # check = eslint + prettier
 ```
 
 Every change comes with its test and a `CHANGELOG.md` entry (Added / Fixed / Upgrade

@@ -46,7 +46,9 @@ async function main() {
   try {
     config = JSON.parse(await readFile(configPath, 'utf8'))
   } catch (error) {
-    throw new Error(`Cannot read ${CONFIG_FILE} in ${process.cwd()}: ${error.message}`)
+    throw new Error(`Cannot read ${CONFIG_FILE} in ${process.cwd()}: ${error.message}`, {
+      cause: error,
+    })
   }
   const out = path.resolve(process.cwd(), config.out ?? 'src/types/api')
   const baseUrl = (config.baseUrl ?? 'http://localhost:8000').replace(/\/$/, '')
