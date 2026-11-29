@@ -11,8 +11,10 @@ declare module 'axios' {
   }
 }
 
-// Marks the one retry after a refreshed session (never more than one)
-const RETRIED = Symbol('atsig-retried')
+// Marks the one retry after a refreshed session (never more than one). A string key,
+// as `skipErrorHandling`: axios (1.15) copies only the string keys of a config when it
+// sends a request again, so a Symbol would be lost and every 401 retried for ever.
+const RETRIED = '_atsigRetried'
 type RetryConfig = InternalAxiosRequestConfig & { [RETRIED]?: boolean }
 
 /** No answer within this time: a `timeout` ApiError */
