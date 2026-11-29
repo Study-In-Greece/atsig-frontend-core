@@ -3,6 +3,24 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.1.3
+
+### Changed
+
+- Tooling: eslint 10 with the type-aware rules of the apps (`recommendedTypeChecked`,
+  `no-misused-promises`), tsup 9, vitest 5, prettier 3.10. Scripts as in the apps:
+  `lint`, `lint:fix`, `format`, `format:check`, `check`.
+- The tests run with axios 1.21. Node 22.12 or newer (tsup 9, vitest 5).
+- TypeScript stays 5.9: `openapi-typescript` (of `atsig-gen-types`) declares
+  `typescript ^5`, and an install of the package from git must work without
+  `--legacy-peer-deps`.
+- The declarations (`.d.ts`) export the types with `export type` and `/router`, `/vue`
+  read the shared types from the main entry. Same types, same code.
+
+### Upgrade notes
+
+- None: the API did not change. An app installs it with Node 22.12 or newer.
+
 ## 0.1.2
 
 ### Changed

@@ -11,7 +11,7 @@ const BASE = 'http://placeholder.invalid'
  * passed to the router (`next`, `redirect_after_login`).
  */
 export function toSafeInternalPath(raw: unknown, fallback = '/'): string {
-  const value = Array.isArray(raw) ? raw[0] : raw
+  const value: unknown = Array.isArray(raw) ? raw[0] : raw
   if (typeof value !== 'string' || value.length === 0 || value.length > MAX_PATH_LENGTH) {
     return fallback
   }
