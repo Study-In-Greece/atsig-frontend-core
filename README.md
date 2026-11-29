@@ -9,7 +9,7 @@ more than one frontend and already proven in one of them. No UI components (yet)
 ## Install
 
 ```json
-"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.1.0"
+"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.1.1"
 ```
 
 npm builds the package on install (`prepare`). Peer dependencies: `axios ^1.13`,

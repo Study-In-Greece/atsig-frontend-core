@@ -3,6 +3,20 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.1.1
+
+### Fixed
+
+- `createApiClient` with `refreshToken`: a request that got a 401 again after the
+  session was renewed was renewed and sent again for ever (axios 1.15 copies only the
+  string keys of a config when it sends a request again, and the mark of the retry was
+  a Symbol). The mark is a string key now: one retry, then `onUnauthorized`.
+- The tests run with axios 1.15, the version of the frontends (was 1.21).
+
+### Upgrade notes
+
+- Every frontend that passes `refreshToken` must move to 0.1.1. No change in the API.
+
 ## 0.1.0
 
 First release: the infrastructure of the applicant-frontend, unchanged, so the secretary

@@ -109,6 +109,27 @@ describe('createApiClient', () => {
     expect(onUnauthorized).toHaveBeenCalledTimes(2)
   })
 
+  it('retries once even when the config is copied with its string keys only', async () => {
+    // What axios 1.15 does when it sends a request again (mergeConfig): the marker of
+    // the retry must survive it, or every 401 would be retried for ever
+    const onUnauthorized = vi.fn()
+    const refreshToken = vi.fn(async () => true)
+    const { api, seen } = client([{ status: 401 }, { status: 401 }, { status: 200 }], {
+      refreshToken,
+      onUnauthorized,
+    })
+    api.interceptors.request.use((config) => {
+      const source = config as unknown as Record<string, unknown>
+      const copy: Record<string, unknown> = {}
+      for (const key of Object.keys(source)) copy[key] = source[key]
+      return copy as unknown as InternalAxiosRequestConfig
+    })
+    await expect(api.get('/x')).rejects.toMatchObject({ kind: 'unauthorized' })
+    expect(seen).toHaveLength(2)
+    expect(refreshToken).toHaveBeenCalledTimes(1)
+    expect(onUnauthorized).toHaveBeenCalledTimes(1)
+  })
+
   it('a token that cannot be had fails the request as it was thrown', async () => {
     const onUnauthorized = vi.fn()
     const { api, seen } = client([], {
