@@ -70,11 +70,41 @@ export const enumChecks: [SameValues<SecretaryStatus, Api['SecretaryStatus']>] =
 
 A mismatch is a release of the core with the new values (and a `CHANGELOG.md` entry).
 
+#### Labels of the enums
+
+The labels live in the i18n of each app, under `enums.<name>.<key>`: `ENUM_VALUES` (the
+name of each enum and its values), `messageKey(value)` (the key of a value: "Short
+Term" -> `short_term`, "Runner up" -> `runner_up`) and, in `/vue`, `useEnumLabels`.
+
+#### Types of a response
+
+`ApiRead<T>` (a type): a schema of the generated types as the API sends it. FastAPI
+writes every field of a response, also those the OpenAPI marks optional (a default):
+`ApiRead` makes every field present, at every depth (a `null` stays). Only for the types
+of a response.
+
 ### `@atsig/frontend-core/vue`
 
 `useFormSnapshot` (a form copies its data once), `useLoadState` (one state for several
 queries), `usePageLoad`, `useDateFormat(locale)`, `blobToFile`,
-`downloadFileFromBlob`, `getIframeUrlFromBlob`.
+`downloadFileFromBlob`, `getIframeUrlFromBlob`, and
+`useEnumLabels(i18n, { prefix })`: `label(name, value)`, `labels(name, values)` and
+`options(name, { exclude })` (the options of a select, in the order of the API). `i18n`
+is the app's `useI18n()` (the core does not depend on vue-i18n); a value without a
+label is shown as it is.
+
+```ts
+const { label, options } = useEnumLabels(useI18n())
+label('programme_type', 'Short Term') // the message enums.programme_type.short_term
+options('language', { exclude: ['Russian'] })
+```
+
+### `@atsig/frontend-core/quasar`
+
+What needs Quasar (an optional peer dependency): `useFilePreview()` — `openFile(url)`
+shows a file in a dialog (`iframeUrl`, `previewDialog`), or in a new tab on a phone
+(with `noopener`: a signed URL gets no access to the page); `openBlob(blob)`,
+`closePreview()`.
 
 ### `@atsig/frontend-core/router`
 
@@ -104,6 +134,10 @@ and a script `"gen:types": "atsig-gen-types"`, run with the dev stack up. The fi
 committed with the app; run it again after a change of an API schema. They are written
 in the app's prettier style; generated code is not linted, so the app's
 `eslint.config.js` ignores the folder (`ignores: ['src/types/api/']`).
+
+`"defaultNonNullable"` (default `true`, as openapi-typescript): a field with a default is
+required, also in a request body, where the API fills it. With `false` it stays
+optional everywhere; wrap the types of a response in `ApiRead`.
 
 ## Develop
 

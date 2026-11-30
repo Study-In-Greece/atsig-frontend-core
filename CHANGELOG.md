@@ -3,6 +3,28 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.1.5
+
+### Added
+
+- `CONTACT_TYPES` / `ContactType` (`Primary`, `Secondary`: the address of an applicant).
+- Labels of the enums: `ENUM_VALUES`, `EnumName`, `EnumValue`, `messageKey(value)`, and
+  in `/vue` `useEnumLabels(i18n, { prefix })` (`label`, `labels`, `options` with
+  `exclude`). The labels stay in the i18n of the app (`enums.<name>.<key>`).
+- `ApiRead<T>`: the type of a response of the API, every field present at every depth.
+- `@atsig/frontend-core/quasar` (new entry, `quasar` an optional peer dependency):
+  `useFilePreview`. A URL opened in a new tab (on a phone) gets `noopener`.
+- `atsig-gen-types`: `"defaultNonNullable"` in `atsig-types.config.json` (default `true`,
+  as before).
+
+### Upgrade notes
+
+- Nothing changes for an app that does not use the new exports.
+- An app with its own `useEnumLabels` / `messageKey` / `useFilePreview` / `ApiRead`
+  removes them and imports these (same behaviour; the file preview adds `noopener`).
+- `"defaultNonNullable": false` makes every field with a default optional in the
+  generated types, also in responses: only with `ApiRead` around the response types.
+
 ## 0.1.4
 
 ### Added

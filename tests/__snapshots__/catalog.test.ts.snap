@@ -39,6 +39,10 @@ exports[`enums > keeps the values of the backend 1`] = `
     "integrated_master",
     "other",
   ],
+  "CONTACT_TYPES": [
+    "Primary",
+    "Secondary",
+  ],
   "DEGREE_TYPES": [
     "High School",
     "BSc",

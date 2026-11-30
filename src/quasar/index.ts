@@ -1,0 +1,3 @@
+// The helpers of @atsig/frontend-core that need Quasar (an optional peer: only the apps
+// that import this entry need it)
+export { useFilePreview } from './useFilePreview'

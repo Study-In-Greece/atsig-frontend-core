@@ -168,6 +168,10 @@ export type TuitionFeeStudyMode = (typeof TUITION_FEE_STUDY_MODES)[number]
 export const AGE_GROUPS = ['up_to_25', 'over_25'] as const
 export type AgeGroup = (typeof AGE_GROUPS)[number]
 
+/** `ContactType` (the address of an applicant) */
+export const CONTACT_TYPES = ['Primary', 'Secondary'] as const
+export type ContactType = (typeof CONTACT_TYPES)[number]
+
 /** `value` is one of `values` (e.g. a value of the URL before it reaches a filter) */
 export function isOneOf<const T extends readonly string[]>(
   values: T,

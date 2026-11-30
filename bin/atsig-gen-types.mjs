@@ -13,6 +13,10 @@
 // and runs `atsig-gen-types` (npm run gen:types) with the dev stack up. Each API gives
 // `<out>/<api>.ts` (`paths`, `components`, ...: see openapi-typescript), committed
 // with the app. An API may also be `{ "name": "...", "url": "..." }` (another URL).
+//
+// `"defaultNonNullable"` (default true, the default of openapi-typescript): a field
+// with a default is required, also in a request body, where the API would fill it.
+// `false`: it stays optional everywhere; the types of a response then need `ApiRead`.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import path from 'node:path'
@@ -53,6 +57,10 @@ async function main() {
   const out = path.resolve(process.cwd(), config.out ?? 'src/types/api')
   const baseUrl = (config.baseUrl ?? 'http://localhost:8000').replace(/\/$/, '')
   const apis = config.apis ?? []
+  const defaultNonNullable = config.defaultNonNullable ?? true
+  if (typeof defaultNonNullable !== 'boolean') {
+    throw new Error(`${CONFIG_FILE}: "defaultNonNullable" must be true or false`)
+  }
   if (!Array.isArray(apis) || apis.length === 0) throw new Error(`${CONFIG_FILE}: no "apis"`)
 
   await mkdir(out, { recursive: true })
@@ -60,7 +68,7 @@ async function main() {
     const name = typeof api === 'string' ? api : api.name
     const url = typeof api === 'string' ? `${baseUrl}/${api}/openapi.json` : api.url
     if (!name || !url) throw new Error(`${CONFIG_FILE}: an API needs a name and a url`)
-    const ast = await openapiTS(new URL(url))
+    const ast = await openapiTS(new URL(url), { defaultNonNullable })
     const file = path.join(out, `${name}.ts`)
     await writeFile(file, await format(HEADER + astToString(ast), file))
     console.log(`${name}: ${path.relative(process.cwd(), file)}`)

@@ -1,6 +1,6 @@
 {
   "name": "@atsig/frontend-core",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Shared infrastructure of the AtSiG Vue frontends: API client and errors, roles, safe redirects, TanStack Query defaults, enums of the APIs, small composables, the URL query of the lists and the OpenAPI type generator.",
   "private": true,
   "type": "module",
@@ -18,6 +18,10 @@
     "./router": {
       "types": "./dist/router/index.d.ts",
       "import": "./dist/router/index.js"
+    },
+    "./quasar": {
+      "types": "./dist/quasar/index.d.ts",
+      "import": "./dist/quasar/index.js"
     }
   },
   "bin": {
@@ -42,6 +46,7 @@
   "peerDependencies": {
     "@tanstack/vue-query": "^5.0.0",
     "axios": "^1.13.0",
+    "quasar": "^2.16.0",
     "vue": "^3.5.0",
     "vue-router": "^4.4.0 || ^5.0.0"
   },
@@ -56,6 +61,7 @@
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
+    "quasar": "^2.36.0",
     "tsup": "^9.0.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.74.0",
@@ -68,6 +74,9 @@
   },
   "peerDependenciesMeta": {
     "vue-router": {
+      "optional": true
+    },
+    "quasar": {
       "optional": true
     }
   }
