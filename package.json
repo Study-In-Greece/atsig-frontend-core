@@ -1,6 +1,6 @@
 {
   "name": "@atsig/frontend-core",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Shared infrastructure of the AtSiG Vue frontends: API client and errors, roles, safe redirects, TanStack Query defaults, enums of the APIs, small composables, the URL query of the lists and the OpenAPI type generator.",
   "private": true,
   "type": "module",
