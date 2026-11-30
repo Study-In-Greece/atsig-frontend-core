@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import * as core from '../src'
 import {
   academicYears,
+  currentAcademicYear,
   fromTablePagination,
   isAcademicYear,
   isOneOf,
@@ -65,20 +66,39 @@ describe('programme types', () => {
 describe('academic years', () => {
   const now = new Date(2026, 4, 15)
 
+  it('starts the academic year in September', () => {
+    expect(currentAcademicYear(new Date(2026, 0, 1))).toBe('2025-2026')
+    expect(currentAcademicYear(now)).toBe('2025-2026')
+    expect(currentAcademicYear(new Date(2026, 7, 31, 23, 59))).toBe('2025-2026')
+    expect(currentAcademicYear(new Date(2026, 8, 1))).toBe('2026-2027')
+    expect(currentAcademicYear(new Date(2026, 11, 31))).toBe('2026-2027')
+  })
+
   it('gives the previous, the current and the next year by default', () => {
-    expect(academicYears({ now })).toEqual(['2025-2026', '2026-2027', '2027-2028'])
+    expect(academicYears({ now })).toEqual(['2024-2025', '2025-2026', '2026-2027'])
+    expect(academicYears({ now: new Date(2026, 10, 30) })).toEqual([
+      '2025-2026',
+      '2026-2027',
+      '2027-2028',
+    ])
+  })
+
+  it('is around the current academic year', () => {
+    for (const date of [new Date(2026, 7, 31), new Date(2026, 8, 1)]) {
+      expect(academicYears({ now: date, before: 0, after: 0 })).toEqual([currentAcademicYear(date)])
+    }
   })
 
   it('takes how many years before and after', () => {
     expect(academicYears({ now, before: 0, after: 2 })).toEqual([
-      '2026-2027',
-      '2027-2028',
-      '2028-2029',
-    ])
-    expect(academicYears({ now, before: 2, after: 0 })).toEqual([
-      '2024-2025',
       '2025-2026',
       '2026-2027',
+      '2027-2028',
+    ])
+    expect(academicYears({ now, before: 2, after: 0 })).toEqual([
+      '2023-2024',
+      '2024-2025',
+      '2025-2026',
     ])
   })
 

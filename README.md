@@ -46,8 +46,10 @@ onError })`: timeouts (30 s, 5 min for uploads and downloads), every error an
   app's (i18n).
 - **Programme types** — `PROGRAMME_ROUTE_TYPES` (`msc`, `bsc`, `short`), `toApiType`,
   `toRouteType`, `isProgrammeRouteType`.
-- **Academic years** — `academicYears({ before, after, now })` (in 2026:
-  `2025-2026`, `2026-2027`, `2027-2028`), `isAcademicYear`.
+- **Academic years** — an academic year starts in September (local time of the
+  browser). `currentAcademicYear(now?)` (November 2026: `2026-2027`, May 2026:
+  `2025-2026`), `academicYears({ before, after, now })` around it, oldest first
+  (November 2026: `2025-2026`, `2026-2027`, `2027-2028`), `isAcademicYear`.
 - **Pagination** — `PaginationParams`, `PaginatedResponse<T>`, `SortOrder`,
   `toTablePagination` / `fromTablePagination` (the `pagination` of a QTable, without
   importing Quasar).

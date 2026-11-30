@@ -3,6 +3,28 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.1.4
+
+### Added
+
+- `currentAcademicYear(now?)`: the current academic year (`2026-2027`). An academic
+  year starts in September, in the local time of the browser.
+
+### Changed
+
+- `academicYears()` is around the current academic year of `currentAcademicYear`, no
+  longer around the calendar year: from January to August every list is one year back
+  (in May 2026: `2024-2025`, `2025-2026`, `2026-2027`; before: `2025-2026`,
+  `2026-2027`, `2027-2028`). From September to December nothing changes.
+
+### Upgrade notes
+
+- An app that moved `now` itself to get the September rule (e.g. the secretary's
+  `statsAcademicYears`) drops that: the rule is in the core now, and both would move
+  the year twice.
+- The current year of a form is `currentAcademicYear()`, not an index into
+  `academicYears()`.
+
 ## 0.1.3
 
 ### Changed
