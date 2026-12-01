@@ -2,14 +2,14 @@
 
 The shared infrastructure of the AtSiG Vue frontends (applicant, secretary, evaluator):
 the API client and its errors, roles, safe redirects, the TanStack Query defaults, the
-enums of the APIs, the URL query of the lists, a few composables, and the generator of
-the API types. Only what is infrastructure, needed by
-more than one frontend and already proven in one of them. No UI components (yet).
+enums of the APIs, the URL query of the lists, a few composables, the generator of
+the API types, and the Vue components and the design of the apps (`/ui`). Only what is
+needed by more than one frontend and already proven in one of them.
 
 ## Install
 
 ```json
-"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.1.1"
+"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.2.0"
 ```
 
 npm builds the package on install (`prepare`). Peer dependencies: `axios ^1.13`,
@@ -108,6 +108,26 @@ label('programme_type', 'Short Term') // the message enums.programme_type.short_
 options('language', { exclude: ['Russian'] })
 ```
 
+### `@atsig/frontend-core/ui`
+
+The components of the apps and their design. Needs Quasar and (for the links of the lists
+and the menu) vue-router. The components are built (`dist/ui`), not compiled by the app.
+
+- **Components** — `AppShell` (bar, menu, panel and footer; slots `search` and the page),
+  `PageLoadState`, `ListPage` (title, count, views, toolbar, table, preview),
+  `DataTable` (`DataColumn`: `link`, `required`; paged by the server through
+  `v-model:pagination`, or `local` with `filter` for a list the app has whole),
+  `PreviewPanel`, `ListSearch`, `FilterChip`, `ViewTabs`, `ActionMenu`, `RecordLayout`,
+  `RecordCard`.
+- **Texts** — once, in a boot file: `app.use(AtsigUi, { labels })` with a `UiLabels`
+  (`errorText`, `retry`, `pageLoad`, `list`, `shell`). A component without them fails
+  with a message that says so.
+- **Design** — `import '@atsig/frontend-core/ui.css'` (in the `css` of `quasar.config`,
+  after Quasar's, before the app's own) and, in `src/css/quasar.variables.scss`,
+  `@forward '@atsig/frontend-core/scss/variables';` (the palette: Quasar builds its
+  colours from it). The app brings the font (Manrope) and lists
+  `@atsig/frontend-core/ui` in `optimizeDeps.include`.
+
 ### `@atsig/frontend-core/quasar`
 
 What needs Quasar (an optional peer dependency): `useFilePreview()` — `openFile(url)`
@@ -132,6 +152,8 @@ optional peer dependency):
   values leave the URL. With `base` (a landing page) a filter change opens `leaveTo`.
 - `useTablePagination(params, total, setPagination)` — the `v-model:pagination` of a
   QTable over the URL. The data come from a query keyed by `params`.
+- `usePreview(param?)` — the row of a list open in its preview, kept in the URL
+  (`?preview=<id>`): `id`, `open(id, extra?)` (the same row again closes it), `close()`.
 
 ### `atsig-gen-types`
 
@@ -156,7 +178,7 @@ optional everywhere; wrap the types of a response in `ApiRead`.
 ```bash
 npm install          # also builds dist/
 npm test             # vitest: pure logic, no browser or network
-npm run check && npm run typecheck && npm run build   # check = eslint + prettier
+npm run check && npm run typecheck && npm run build   # check = eslint (also .vue) + prettier; build = tsup + the components (vite)
 ```
 
 Every change comes with its test and a `CHANGELOG.md` entry (Added / Fixed / Upgrade

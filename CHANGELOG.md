@@ -3,6 +3,38 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.2.0
+
+### Added
+
+- **`@atsig/frontend-core/ui`**, the Vue components of the apps (from the secretary), built
+  with Vite (`npm run build:ui`): `AppShell` (the navy bar with logo, a search slot and the
+  user menu, the menu of pages, the panel the page stands on, the footer), `PageLoadState`,
+  `ListPage`, `DataTable`, `PreviewPanel`, `ListSearch`, `FilterChip`, `ViewTabs`,
+  `ActionMenu`, `RecordLayout`, `RecordCard`, with the types `DataColumn`, `ActionItem`,
+  `ListView`, `NavItem`, `NavGroup`, `FooterLink`, `ShellUser`.
+- `DataTable` has a **local mode** (`local`, `filter`): for a list the app has whole, the
+  table pages, sorts and filters it itself (`v-model:pagination` is then optional).
+- **The texts of the components** are the app's: `app.use(AtsigUi, { labels })` once, with
+  a `UiLabels` object (the core knows no language or i18n key).
+- **The design system**: `@atsig/frontend-core/ui.css` (colours as CSS variables, the look
+  of Quasar's components, the shell, lists, records) and `@atsig/frontend-core/scss/variables`
+  (the palette: `$primary`, `$secondary`, the statuses, ...), which an app forwards from its
+  `src/css/quasar.variables.scss`.
+- In `/router`: `usePreview(param?)`, the row of a list open in its preview, kept in the
+  URL (`?preview=<id>`).
+- ESLint of the core reads `.vue` files; the build needs `vite`, `@vitejs/plugin-vue`,
+  `@quasar/vite-plugin` and `sass` (dev dependencies).
+
+### Upgrade notes
+
+- Nothing changes for an app that does not use `/ui`. The existing entries are untouched.
+- An app that adopts it: gives the labels in a boot file, imports `ui.css` (after the CSS of
+  Quasar, before its own), forwards the palette, brings Manrope (the font of the design) and
+  lists `@atsig/frontend-core/ui` in `optimizeDeps.include` of its Vite config.
+- The secretary replaces its own copies of these components and of `base`, `layout`,
+  `lists`, `records` and `quasar-overrides` (same behaviour).
+
 ## 0.1.6
 
 ### Added
