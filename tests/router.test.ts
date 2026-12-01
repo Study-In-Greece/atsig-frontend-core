@@ -5,6 +5,7 @@ import {
   parseApiQuery,
   parseQueryParam,
   useApiQuery,
+  usePreview,
   useTablePagination,
   type QueryParser,
 } from '../src/router'
@@ -148,5 +149,51 @@ describe('useTablePagination', () => {
     pagination.value = { ...pagination.value, rowsPerPage: 50 }
     await new Promise((resolve) => setTimeout(resolve))
     expect(query()).toMatchObject({ page: '1', limit: '50' })
+  })
+})
+
+describe('usePreview', () => {
+  async function preview(path: string) {
+    const Page = defineComponent({ render: () => null })
+    const router: Router = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/list', component: Page }],
+    })
+    const host = createApp(Page).use(router)
+    await router.push(path)
+    const api = host.runWithContext(() => usePreview())
+    return { router, ...api }
+  }
+
+  it('reads the row open from the URL, only a whole positive number', async () => {
+    expect((await preview('/list?preview=7')).id.value).toBe(7)
+    expect((await preview('/list')).id.value).toBeNull()
+    expect((await preview('/list?preview=abc')).id.value).toBeNull()
+    expect((await preview('/list?preview=0')).id.value).toBeNull()
+    expect((await preview('/list?preview=1.5')).id.value).toBeNull()
+  })
+
+  it('opens a row in a new entry, keeping the filters', async () => {
+    const { router, open, id } = await preview('/list?q=abc')
+    open(5)
+    await router.isReady()
+    await new Promise((resolve) => setTimeout(resolve))
+    expect(router.currentRoute.value.query).toEqual({ q: 'abc', preview: '5' })
+    expect(id.value).toBe(5)
+  })
+
+  it('opening the same row again closes it, and closing keeps the filters', async () => {
+    const { router, open, id } = await preview('/list?q=abc&preview=5')
+    open(5)
+    await new Promise((resolve) => setTimeout(resolve))
+    expect(id.value).toBeNull()
+    expect(router.currentRoute.value.query).toEqual({ q: 'abc' })
+  })
+
+  it('also closes the extra keys of the row (e.g. its type)', async () => {
+    const { router, open } = await preview('/list?preview=5&preview_type=msc')
+    open(5, { preview_type: 'msc' })
+    await new Promise((resolve) => setTimeout(resolve))
+    expect(router.currentRoute.value.query).toEqual({})
   })
 })

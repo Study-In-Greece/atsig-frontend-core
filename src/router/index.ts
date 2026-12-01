@@ -3,3 +3,4 @@
 export * from './parsers'
 export * from './useApiQuery'
 export * from './useTablePagination'
+export { usePreview } from './usePreview'
