@@ -1,0 +1,73 @@
+// The palette of the AtSiG apps, in one place. An app forwards it from its own
+// src/css/quasar.variables.scss (`@forward '@atsig/frontend-core/scss/variables';`), so it is
+// available in every .scss and .vue file, and Quasar builds its colours from it.
+
+// --- Quasar's brand colours: each one is also a CSS variable (--q-*), a class
+// (text-*, bg-*) and a value of the color prop of the components ---
+
+// Navy of Study in Greece: the frame (bar and menu), titles, tabs
+$primary: #001b44;
+// Indigo, a deep shade of the lavender: buttons, links, emphasis (white text on it, 6:1)
+$secondary: #4f55cc;
+// Yellow: the user's avatar, a tag that must stand out (navy text on it)
+$accent: #fed230;
+
+$dark: #1d1d1d;
+
+// Darker than the applicant-frontend's: white text on them stays readable
+$positive: #1b7a35;
+$negative: #c10015;
+// Lavender: chips, tags, badges, light accents (navy text on it, 8:1)
+$info: #a8adf6;
+$warning: #f2c037;
+$green-14: #b8deab;
+
+// --- The app's own colours: only CSS variables (--sig-*, base.scss), not classes ---
+
+// The panel behind the cards (a hint of the lavender)
+$sig-bg: #f3f4fb;
+// The cards, fields, menus
+$sig-surface: #ffffff;
+$sig-border: #dfe2ef;
+$sig-border-strong: #b9bed6;
+// Text, and the quieter text of labels
+$sig-text: #1e2a38;
+$sig-muted: #46576b;
+// A row or an item under the pointer, a note inside a form
+$sig-hover: #f5f6fe;
+// Light lavender: soft backgrounds (an active filter, a selected item, the chips of a
+// select); navy text on it
+$sig-soft: #d0d3fa;
+
+// --- The statuses (applications, calls, programmes): each one is a colour of the
+// components too, color="status-<name>" (classes in quasar-overrides.scss) ---
+// White text on them, except on the light ones (finalized, valid, canceled, archived:
+// navy text, quasar-overrides.scss)
+$status-colors: (
+  // An application: submitted or not
+  'draft': #6b7280,
+  'finalized': $info,
+  // An application: the decision of the secretary, the answer of the applicant
+  'pending': #6b7280,
+  'valid': $info,
+  'accepted': $positive,
+  'rejected': $negative,
+  'runner-up': #c2410c,
+  'canceled': $warning,
+  'registered': $secondary,
+  // A call or a programme
+  'open': $positive,
+  'active': $positive,
+  'closed': #546e7a,
+  'hidden': #6b7280,
+  // Light grey: an archived record is set apart from a closed call (a dark blue-grey)
+  'archived': #e5e7eb,
+  // Not a status: a plain count or note (the days left of a call)
+  'neutral': #6b7280,
+);
+
+// --- Colours of actions: color="<name>" (classes in quasar-overrides.scss) ---
+$action-colors: (
+  // Restore an archived record: a dark yellow that reads on white (4.9:1)
+  'restore': #a16207,
+);

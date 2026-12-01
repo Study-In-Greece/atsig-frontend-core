@@ -1,12 +1,16 @@
 import js from '@eslint/js'
+import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
+import pluginVue from 'eslint-plugin-vue'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
-export default tseslint.config(
+export default defineConfigWithVueTs(
   { ignores: ['dist/', 'node_modules/'] },
   js.configs.recommended,
-  // Type-aware rules, as in the apps
-  ...tseslint.configs.recommendedTypeChecked,
+  // The components (src/ui/*.vue)
+  pluginVue.configs['flat/essential'],
+  // Type-aware rules, as in the apps (also for the script of a .vue file)
+  vueTsConfigs.recommendedTypeChecked,
   {
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },

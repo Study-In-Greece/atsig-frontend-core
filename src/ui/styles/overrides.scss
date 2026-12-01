@@ -1,0 +1,267 @@
+@use '../../../scss/variables' as *;
+
+// The look of Quasar's components across the app, old pages included: fields, buttons,
+// cards, badges, every menu and dropdown, tabs.
+
+// --- Fields: the same for every input and select ---
+
+.q-field--outlined .q-field__control {
+  border-radius: var(--sig-radius);
+  background: var(--sig-surface);
+
+  &::before {
+    border-color: var(--sig-border-strong);
+  }
+}
+
+.q-field--outlined:hover .q-field__control::before {
+  border-color: var(--sig-muted);
+}
+
+// A focused field: its frame and its label in the colour of the actions (an error keeps
+// its red: Quasar gives the control text-negative)
+.q-field__control {
+  color: var(--q-secondary);
+}
+
+.q-field--outlined.q-field--highlighted .q-field__control::after {
+  border-width: 2px;
+}
+
+.q-field__native,
+.q-field__input,
+.q-field__label {
+  font-size: 15px;
+}
+
+.q-field__label {
+  color: var(--sig-muted);
+}
+
+.q-field--focused .q-field__label {
+  color: var(--q-secondary);
+}
+
+// A ticked checkbox in the colour of the actions (the ones of a table: color of DataTable)
+.q-checkbox__inner--truthy,
+.q-checkbox__inner--indet {
+  color: var(--q-secondary);
+}
+
+.q-field__native,
+.q-field__input {
+  color: var(--sig-text);
+}
+
+.q-field__bottom {
+  color: var(--sig-muted);
+}
+
+// Chips (topics, languages, countries): room around the text, a medium weight
+.q-chip {
+  font-weight: 500;
+}
+
+.q-chip--dense {
+  height: auto;
+  padding: 4px 12px;
+}
+
+// The chips of a multiple select keep the size of the field
+.q-field .q-chip {
+  background: var(--sig-soft);
+  color: var(--q-primary);
+  border-radius: 999px;
+  font-weight: 600;
+  height: 1.5em;
+  padding: 0 0.4em;
+}
+
+// --- Buttons, cards, dialogs, table headers, badges ---
+
+.q-btn {
+  text-transform: none;
+  font-weight: 600;
+  // The buttons keep the size they had before the text grew to 15px
+  font-size: 14px;
+}
+
+// Buttons as rounded as the fields and the filters (a pill)
+.q-btn:not(.q-btn--round),
+.q-btn--rounded {
+  border-radius: 999px;
+}
+
+// Text on the light colours is navy (white on them would not read)
+.bg-info,
+.bg-accent,
+.bg-status-finalized,
+.bg-status-valid,
+.bg-status-canceled,
+.bg-status-archived {
+  color: var(--q-primary);
+
+  &.text-white {
+    color: var(--q-primary) !important;
+  }
+}
+
+.q-card,
+.q-table__card {
+  box-shadow: var(--sig-shadow);
+  border: 1px solid var(--sig-border);
+  border-radius: var(--sig-radius-lg);
+}
+
+.q-dialog .q-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: var(--sig-shadow-lg);
+}
+
+.q-table th {
+  font-weight: 600;
+  color: var(--sig-muted);
+}
+
+.q-notification {
+  border-radius: var(--sig-radius-lg);
+}
+
+.q-banner {
+  border-radius: var(--sig-radius-lg);
+}
+
+// Pills: the same colours of the statuses, a softer shape
+.q-badge {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+// The colours of the statuses ($status-colors), as Quasar's own: color="status-open"
+// gives bg-status-open (a badge) and text-status-open (an outline badge, an icon)
+@each $name, $value in $status-colors {
+  .text-status-#{$name} {
+    color: $value !important;
+  }
+
+  .bg-status-#{$name} {
+    background: $value !important;
+  }
+}
+
+// The colours of actions ($action-colors): color="restore"
+@each $name, $value in $action-colors {
+  .text-#{$name} {
+    color: $value !important;
+  }
+
+  .bg-#{$name} {
+    background: $value !important;
+  }
+}
+
+// --- Menus and dropdowns: every q-menu looks the same ---
+
+.q-menu {
+  border: 1px solid var(--sig-border);
+  border-radius: var(--sig-radius-lg);
+  box-shadow: 0 8px 24px rgba(16, 24, 64, 0.14);
+
+  .q-list {
+    padding: 6px;
+  }
+
+  .q-item {
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: var(--sig-radius);
+    font-size: 15px;
+    color: var(--sig-text);
+  }
+
+  .q-item__section--avatar {
+    min-width: 28px;
+    padding-right: 8px;
+    color: var(--sig-muted);
+  }
+
+  .q-item--active {
+    color: var(--q-primary);
+    font-weight: 700;
+    background: var(--sig-soft);
+  }
+
+  .q-item__label--header {
+    padding: 8px 10px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sig-muted);
+  }
+
+  // Every list of a menu: actions, options of a filter, columns, the user menu
+  .sig-menu-list {
+    min-width: 200px;
+  }
+
+  // A list that can be long (the programmes of a picker): it scrolls
+  .sig-menu-list--scroll {
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  // The search field at the top of a menu
+  .sig-menu-search {
+    padding: 8px 8px 4px;
+    min-width: 280px;
+  }
+
+  .sig-menu__danger {
+    color: var(--q-negative);
+
+    .q-item__section--avatar {
+      color: var(--q-negative);
+    }
+  }
+}
+
+// --- Tabs: list views, record tabs, form tabs ---
+
+.sig-tabs {
+  border-bottom: 1px solid var(--sig-border);
+  color: var(--sig-muted);
+
+  .q-tab {
+    padding: 0 14px;
+    min-height: 44px;
+    font-weight: 600;
+    border-radius: var(--sig-radius) var(--sig-radius) 0 0;
+  }
+
+  .q-tab__label {
+    font-size: 15px;
+  }
+
+  .q-tab:hover {
+    color: var(--q-primary);
+  }
+
+  // The active tab: navy and bold, over a navy line
+  .q-tab--active {
+    color: var(--q-primary) !important;
+
+    .q-tab__label {
+      font-weight: 700;
+    }
+  }
+
+  .q-tab__indicator {
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+  }
+}

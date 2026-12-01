@@ -1,0 +1,85 @@
+// Record pages (RecordLayout, RecordCard) and the small parts of a form.
+
+// --- Record pages ---
+
+.sig-record-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 280px;
+  grid-template-areas: 'left main right';
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: 1279px) {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: 'left main' 'left right';
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'left' 'main' 'right';
+  }
+}
+
+.sig-record-layout__left {
+  grid-area: left;
+}
+
+.sig-record-layout__main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.sig-record-layout__right {
+  grid-area: right;
+}
+
+.sig-record-layout__left,
+.sig-record-layout__right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sig-record-card {
+  border: 1px solid var(--sig-border);
+  border-radius: var(--sig-radius-lg);
+  background: var(--sig-surface);
+  box-shadow: var(--sig-shadow);
+}
+
+// A section of a form inside the card of the page: a frame, not a card of its own
+.sig-record-card--frame {
+  box-shadow: none;
+}
+
+.sig-record-card__header {
+  padding: 16px 20px 0;
+}
+
+.sig-record-card__body {
+  padding: 14px 20px 20px;
+}
+
+// --- Forms ---
+
+.sig-form-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--sig-surface);
+  border-radius: 0 0 var(--sig-radius-lg) var(--sig-radius-lg);
+  padding: 12px 0;
+  border-top: 1px solid var(--sig-border);
+  z-index: 1;
+}
+
+// A note inside a form or a card (e.g. a setting that does not apply)
+.sig-notice {
+  background: var(--sig-hover);
+  border: 1px solid var(--sig-soft);
+  color: var(--sig-text);
+}
+
+// A bordered list inside a card or a dialog (documents, extra fields)
+.sig-rounded {
+  border-radius: var(--sig-radius-lg);
+}

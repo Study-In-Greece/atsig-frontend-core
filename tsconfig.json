@@ -14,5 +14,5 @@
     "declaration": true,
     "types": ["node"]
   },
-  "include": ["src", "tests", "tsup.config.ts", "vitest.config.ts"]
+  "include": ["src", "tests", "tsup.config.ts", "vitest.config.ts", "vite.ui.config.ts"]
 }

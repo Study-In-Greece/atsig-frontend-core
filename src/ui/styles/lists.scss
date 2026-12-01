@@ -1,0 +1,259 @@
+// Lists: ListPage, ListSearch, FilterChip, DataTable.
+
+.sig-list-header {
+  margin-bottom: 8px;
+
+  // Only top and bottom: the left margin is the one of the gutter (q-gutter-x-md), so
+  // the title starts at the same left edge as the tabs and the table
+  .sig-page-title {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+.sig-list-count {
+  color: var(--sig-muted);
+  font-size: 14px;
+}
+
+.sig-list-toolbar {
+  // Only top and bottom: the negative left margin of the gutter (q-gutter-sm) stays, so
+  // the search starts at the same left edge as the tabs and the table
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+// The end of the toolbar (the column settings) stays on the right, also on a new line
+.sig-list-toolbar__end {
+  margin-left: auto !important;
+}
+
+// The same height as the filters next to it (.sig-filter-chip)
+.sig-search {
+  width: 300px;
+  max-width: 100%;
+  font-size: 14px;
+
+  .q-field__control {
+    border-radius: 999px;
+  }
+
+  .q-field__control,
+  .q-field__marginal,
+  .q-field__native {
+    height: 34px;
+    min-height: 34px;
+  }
+}
+
+.sig-filter-chip {
+  border-radius: 999px !important;
+  padding: 0 12px;
+  min-height: 34px;
+  font-size: 14px;
+
+  &--active {
+    background: var(--sig-soft) !important;
+    box-shadow: inset 0 0 0 1px var(--q-info);
+  }
+}
+
+// The table is part of the page, not a card of its own: no frame, no shadow, a plain
+// header (the cards of a phone keep their look)
+.sig-table.q-table__card {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.sig-table {
+  thead tr th {
+    color: var(--q-primary);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  tbody tr:hover > td {
+    background: var(--sig-hover);
+  }
+
+  // Headers and values on one line: a table wider than its space scrolls sideways
+  // (also beside an open preview) instead of squeezing its columns
+  .q-table__middle {
+    overflow-x: auto;
+  }
+
+  thead th,
+  tbody td {
+    white-space: nowrap;
+  }
+
+  // The row open in the preview
+  tbody tr.sig-table__row--preview > td {
+    background: var(--sig-hover);
+  }
+
+  tbody td {
+    font-size: 14px;
+    color: var(--sig-text);
+  }
+
+  .q-table__bottom {
+    font-size: 13px;
+  }
+}
+
+// A short value that must stay on one line (a date, a number)
+.sig-table .sig-table__nowrap {
+  white-space: nowrap;
+}
+
+// The name of the row wraps (the only column that does), with the preview button
+.sig-table tbody td.sig-table__link-cell {
+  min-width: 220px;
+  max-width: 340px;
+  white-space: normal;
+}
+
+// A long text in another column (the programme of a call, the call of an application):
+// it wraps like the name of the row, instead of widening the table. A short value (a
+// date, a number) keeps its line.
+.sig-table tbody td.sig-table__wrap {
+  min-width: 160px;
+  max-width: 280px;
+  white-space: normal;
+}
+
+// A link in another column (the programme of a call, an email): lighter than the name
+.sig-table .sig-table__cell-link {
+  font-weight: 500;
+}
+
+// The name of the row, then its preview button (it stays beside a name that wraps)
+.sig-table__link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  > a,
+  > span {
+    min-width: 0;
+  }
+
+  > .q-btn {
+    flex: none;
+  }
+}
+
+// The preview button of a row shows on its hover (or its keyboard focus, or while the
+// row is in the preview); always on a touch screen, which has no hover
+@media (hover: hover) {
+  .sig-table tbody tr .sig-table__link > .q-btn {
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+
+  .sig-table tbody tr:hover .sig-table__link > .q-btn,
+  .sig-table tbody tr:focus-within .sig-table__link > .q-btn,
+  .sig-table tbody tr.sig-table__row--preview .sig-table__link > .q-btn {
+    opacity: 1;
+  }
+}
+
+// The main action of a list (a new call, programme, ...): as high as the filters
+.sig-list-header .q-btn {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 14px;
+
+  .q-icon {
+    font-size: 18px;
+  }
+}
+
+// --- A list page that fills the height of the screen (from 1024px) ---
+// Its card is as high as the screen; the table scrolls inside it, its header and the
+// pagination stay in view
+
+.sig-list-page--fill {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sig-list-page__body {
+  .sig-list-page--fill & {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sig-list-page--fill & .sig-table {
+    flex: 1;
+    min-height: 0;
+  }
+
+  // As high as its rows (an empty list shows its message under the header), shrinking
+  // to scroll when they do not fit
+  .sig-list-page--fill & .q-table__middle {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .sig-list-page--fill & thead tr th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--sig-surface);
+  }
+}
+
+// --- The preview of a row: a card beside the card of the list, or a dialog ---
+
+.sig-preview {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--sig-surface);
+}
+
+.sig-preview__header {
+  flex: none;
+  gap: 4px;
+  padding: 14px 12px 14px 20px;
+  border-bottom: 1px solid var(--sig-border);
+}
+
+.sig-preview__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.sig-preview__footer {
+  flex: none;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--sig-border);
+}
+
+.sig-preview-dialog {
+  width: 100vw;
+  max-width: 440px;
+  height: 100%;
+}
+
+// From the right edge: its left corners as round as the preview card of a list (a
+// phone shows it on the whole screen, square)
+.q-dialog__inner > .sig-preview-dialog {
+  border-radius: 16px 0 0 16px;
+  overflow: hidden;
+}
+
+.q-dialog__inner--maximized > .sig-preview-dialog {
+  border-radius: 0;
+}

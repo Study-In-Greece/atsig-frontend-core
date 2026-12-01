@@ -1,6 +1,6 @@
 {
   "name": "@atsig/frontend-core",
-  "version": "0.1.6",
+  "version": "0.2.0",
   "description": "Shared infrastructure of the AtSiG Vue frontends: API client and errors, roles, safe redirects, TanStack Query defaults, enums of the APIs, small composables, the URL query of the lists and the OpenAPI type generator.",
   "private": true,
   "type": "module",
@@ -22,26 +22,36 @@
     "./quasar": {
       "types": "./dist/quasar/index.d.ts",
       "import": "./dist/quasar/index.js"
-    }
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "import": "./dist/ui/index.js"
+    },
+    "./ui.css": "./dist/ui/style.css",
+    "./scss/*": "./scss/*.scss"
   },
   "bin": {
     "atsig-gen-types": "./bin/atsig-gen-types.mjs"
   },
   "files": [
     "dist",
-    "bin"
+    "bin",
+    "scss"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
-    "build": "tsup",
-    "prepare": "tsup",
+    "build": "tsup && npm run build:ui",
+    "prepare": "npm run build",
     "test": "vitest run",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run format:check",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "build:ui": "vite build -c vite.ui.config.ts && vue-tsc -p tsconfig.ui.json"
   },
   "peerDependencies": {
     "@tanstack/vue-query": "^5.0.0",
@@ -55,19 +65,26 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@quasar/vite-plugin": "^2.0.2",
     "@tanstack/vue-query": "^5.108.4",
     "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.1.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
     "axios": "~1.21",
     "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
     "quasar": "^2.36.0",
+    "sass": "^1.108.2",
     "tsup": "^9.0.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2",
     "vue": "^3.5.46",
-    "vue-router": "^5.5.3"
+    "vue-router": "^5.5.3",
+    "vue-tsc": "^3.3.14"
   },
   "engines": {
     "node": ">=22.12"

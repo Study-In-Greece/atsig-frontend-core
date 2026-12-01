@@ -1,0 +1,195 @@
+@use '../../../scss/variables' as *;
+
+// The page itself: colours (CSS variables, used by every other file), the text,
+// and the typography of titles, breadcrumbs, links and "label – value" facts.
+
+// --- Colours and text (text ≥ 7:1 on white) ---
+
+:root {
+  // The colours: their values are in quasar.variables.scss
+  --sig-bg: #{$sig-bg};
+  --sig-surface: #{$sig-surface};
+  --sig-border: #{$sig-border};
+  --sig-border-strong: #{$sig-border-strong};
+  --sig-text: #{$sig-text};
+  --sig-muted: #{$sig-muted};
+  --sig-hover: #{$sig-hover};
+  --sig-soft: #{$sig-soft};
+  --sig-radius: 8px;
+  --sig-radius-lg: 12px;
+  --sig-shadow: 0 1px 2px rgba(16, 24, 64, 0.06), 0 1px 4px rgba(16, 24, 64, 0.06);
+  --sig-shadow-lg: 0 12px 32px rgba(16, 24, 64, 0.16);
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--sig-text);
+  background: var(--q-primary);
+}
+
+a {
+  color: var(--q-secondary);
+}
+
+.text-muted,
+.sig-muted {
+  color: var(--sig-muted);
+}
+
+// --- Typography ---
+
+.sig-page-title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+  // Only top and bottom: in the header of a list the left margin is the gutter's
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--sig-text);
+}
+
+// The name of a record (a programme) at the top of its left column
+.sig-record-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+  color: var(--sig-text);
+}
+
+// The title of a card of a record page or of a form section
+.sig-section-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--q-primary);
+}
+
+// A heading inside a card or a tab
+.sig-subheading {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  margin: 0 0 8px;
+  color: var(--sig-text);
+}
+
+// Text next to something else in a row (a name and an email by a logo): it wraps
+// instead of pushing the row past its card
+.sig-break {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sig-text-block {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.sig-breadcrumbs {
+  font-size: 14px;
+  color: var(--sig-muted);
+  margin-bottom: 16px;
+
+  a {
+    color: var(--q-secondary);
+    font-weight: 600;
+  }
+}
+
+.sig-link {
+  color: var(--q-secondary);
+  font-weight: 900;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// "Label – value" pairs (the facts of a record): the value under its label, so a long
+// value has the whole width of the card and wraps instead of leaving it
+.sig-facts {
+  margin: 0;
+
+  dt {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: var(--sig-muted);
+  }
+
+  dd {
+    margin: 2px 0 12px;
+    font-size: 16px;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+    // Its width comes from the card, never from its text: a long value (a URL that
+    // ends in "…") cannot widen the column it is in
+    contain: inline-size;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.sig-list {
+  margin: 0;
+  padding-left: 20px;
+
+  li {
+    padding: 2px 0;
+  }
+}
+
+// A text in Greek and in English, one under the other (each with its .sig-lang tag)
+.sig-bilingual {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sig-bilingual__row {
+  display: flex;
+  align-items: baseline;
+}
+
+// A small language tag next to a text in two languages
+.sig-lang {
+  display: inline-block;
+  min-width: 28px;
+  flex: none;
+  margin-right: 8px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sig-soft);
+  color: var(--q-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+// The card of a dialog with a form or a list (not a confirmation)
+.sig-dialog {
+  width: 640px;
+  max-width: 92vw;
+  border-radius: 16px !important;
+}
+
+// A vertical stack with even spacing (instead of q-gutter-y, whose negative margins
+// clash with a q-col-gutter row inside it)
+.sig-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sig-stack--sm {
+  gap: 8px;
+}
