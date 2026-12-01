@@ -76,6 +76,15 @@ The labels live in the i18n of each app, under `enums.<name>.<key>`: `ENUM_VALUE
 name of each enum and its values), `messageKey(value)` (the key of a value: "Short
 Term" -> `short_term`, "Runner up" -> `runner_up`) and, in `/vue`, `useEnumLabels`.
 
+#### Uploads
+
+The limit of the APIs: `MAX_UPLOAD_MB` (5) / `MAX_UPLOAD_BYTES`, `isFileTooLarge(file,
+maxBytes?)`, `hasAllowedExtension(file, ['.pdf', ...])`. A record with a file that may
+fail on its own: `withPartialSave(saved, upload)` throws a `PartialSaveError` that
+carries the saved record when only the upload fails, and `saveOrRetry(data, create,
+update)` keeps its `id` in `data` (returns `null`), so the next save updates the same
+record instead of creating a second one.
+
 #### Types of a response
 
 `ApiRead<T>` (a type): a schema of the generated types as the API sends it. FastAPI
@@ -104,7 +113,10 @@ options('language', { exclude: ['Russian'] })
 What needs Quasar (an optional peer dependency): `useFilePreview()` — `openFile(url)`
 shows a file in a dialog (`iframeUrl`, `previewDialog`), or in a new tab on a phone
 (with `noopener`: a signed URL gets no access to the page); `openBlob(blob)`,
-`closePreview()`.
+`closePreview()`. `useFileUpload({ maxSizeMB?, allowedExtensions?, messages })` — the
+limits of a `q-file` (`maxSizeBytes`, `acceptString`), `handleRejected` for its
+`@rejected` and `validateFile(file)`, each with a message of the app
+(`messages.tooLarge(name, size)`, `messages.wrongType(name)`).
 
 ### `@atsig/frontend-core/router`
 

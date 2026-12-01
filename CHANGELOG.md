@@ -3,6 +3,26 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.1.6
+
+### Added
+
+- The limits of an upload: `MAX_UPLOAD_MB` (5, the limit of the APIs),
+  `MAX_UPLOAD_BYTES`, `isFileTooLarge(file, maxBytes?)`, `hasAllowedExtension(file,
+extensions)`.
+- The save of a record with a file that may fail on its own (from the applicant):
+  `PartialSaveError`, `isPartialSaveError`, `withPartialSave`, `saveOrRetry`. The record
+  that was saved keeps its `id`, so a retry updates it instead of creating a second one.
+- In `/quasar`: `useFileUpload({ maxSizeMB?, allowedExtensions?, messages })`, the
+  limits of a `q-file` (`maxSizeBytes`, `acceptString`, `handleRejected`,
+  `validateFile`), with the texts of the app.
+
+### Upgrade notes
+
+- Nothing changes for an app that does not use them. An app with its own copies (the
+  applicant: `utils/partialSave.ts`, `composables/useFileUpload.ts`) imports these
+  instead (same behaviour).
+
 ## 0.1.5
 
 ### Added
