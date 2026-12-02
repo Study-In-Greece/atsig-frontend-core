@@ -3,6 +3,22 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.3.1
+
+### Fixed
+
+- **`FilePreviewDialog` was 560px wide** (Quasar limits a dialog to that, and the rule of the core
+  on the class alone did not win over it; the copies of the apps had a more specific, scoped
+  rule). A document (a PDF) is now `min(1200px, 92vw)` wide and almost the whole screen tall.
+- **An image** is shown as an image, not in an iframe: as large as it is, up to the screen,
+  centred, never stretched or cut (`object-fit: contain`). A file is an image when its URL
+  ends in an image extension (the storage keys do; the `blob:` URL of a file made in the
+  browser has none and stays a document).
+
+### Upgrade notes
+
+- Nothing to change in an app: the bump is enough (no new API).
+
 ## 0.3.0
 
 What the secretary and the evaluator both had, a copy in each app. A release for the apps

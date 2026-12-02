@@ -9,7 +9,7 @@ needed by more than one frontend and already proven in one of them.
 ## Install
 
 ```json
-"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.3.0"
+"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.3.1"
 ```
 
 npm builds the package on install (`prepare`). Peer dependencies: `axios ^1.13`,
@@ -142,7 +142,8 @@ and the menu) vue-router. The components are built (`dist/ui`), not compiled by 
   `PreviewPanel`, `ListSearch`, `FilterChip`, `ViewTabs`, `ActionMenu`, `RecordLayout`,
   `RecordCard`, `GlobalSearch` (the search of the bar: `groups` of `defineSearchGroup`),
   `ApplicantProfileView` (the profile of an applicant; events `openFile(key)` and
-  `downloadFolder`), `ErrorPage` (the `Error` route), `FilePreviewDialog` and `FileButton`.
+  `downloadFolder`), `ErrorPage` (the `Error` route), `FilePreviewDialog` (a document fills almost the whole screen, an image keeps its
+  proportions) and `FileButton`.
 - **Texts** — once, in a boot file: `app.use(AtsigUi, { labels: createUiLabels(i18n.global) })`.
   `createUiLabels` builds the `UiLabels` (`errorText`, `retry`, `pageLoad`, `list`, `shell`
   and the groups `filePreview`, `search`, `errorPage`, `applicantProfile`, `enumLabel`) from
