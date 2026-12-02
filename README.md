@@ -9,7 +9,7 @@ needed by more than one frontend and already proven in one of them.
 ## Install
 
 ```json
-"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.2.0"
+"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.3.0"
 ```
 
 npm builds the package on install (`prepare`). Peer dependencies: `axios ^1.13`,
@@ -53,6 +53,11 @@ onError })`: timeouts (30 s, 5 min for uploads and downloads), every error an
 - **Pagination** — `PaginationParams`, `PaginatedResponse<T>`, `SortOrder`,
   `toTablePagination` / `fromTablePagination` (the `pagination` of a QTable, without
   importing Quasar).
+- **Links** — `webUrl(value)`: a value typed by someone else as a web address (only
+  http/https with a host, so `javascript:` never becomes a link).
+- **Profile of an applicant** — `ApplicantProfileData` (what `ApplicantProfileView`
+  shows; the `ApplicantCompleteRead` of the applications-api fits), `applicantProfileLinks`
+  (LinkedIn, Google Scholar, Scopus that are web addresses), `phoneDigits`.
 
 #### Enums and the generated types
 
@@ -102,6 +107,23 @@ queries), `usePageLoad`, `useDateFormat(locale)`, `blobToFile`,
 is the app's `useI18n()` (the core does not depend on vue-i18n); a value without a
 label is shown as it is.
 
+Also: `useApplicationStatus(i18n)` (`applicationStatus`, `secretaryStatus`,
+`applicantStatus`: `{ label, color }` of a badge, the label from the `enums` messages),
+`useCallStatus(i18n, { prefix })` (`callStatus(call)`: archived, hidden, open or closed, from
+`<prefix>.status_*`), `useGlobalSearch(groups, { minLength })` (the logic of the search of
+the bar) and `createKeycloakSession(keycloak, { silentCheckSsoRedirectUri })`:
+
+```ts
+const keycloak = new Keycloak({ url, realm, clientId }) // keycloak-js, the app's
+export const session = createKeycloakSession(keycloak, { silentCheckSsoRedirectUri })
+await session.init() // in a boot file: a session, or the login of Keycloak
+export const api = createApiClient({ baseURL, ...session.apiHooks, onError })
+session.kc.tokenParsed // the user of the token (reactive)
+```
+
+`apiHooks` gives the token of a request (renewed when it expires soon), the renewal and
+retry of a 401, and one logout for several 401 together.
+
 ```ts
 const { label, options } = useEnumLabels(useI18n())
 label('programme_type', 'Short Term') // the message enums.programme_type.short_term
@@ -118,22 +140,40 @@ and the menu) vue-router. The components are built (`dist/ui`), not compiled by 
   `DataTable` (`DataColumn`: `link`, `required`; paged by the server through
   `v-model:pagination`, or `local` with `filter` for a list the app has whole),
   `PreviewPanel`, `ListSearch`, `FilterChip`, `ViewTabs`, `ActionMenu`, `RecordLayout`,
-  `RecordCard`.
-- **Texts** — once, in a boot file: `app.use(AtsigUi, { labels })` with a `UiLabels`
-  (`errorText`, `retry`, `pageLoad`, `list`, `shell`). A component without them fails
-  with a message that says so.
+  `RecordCard`, `GlobalSearch` (the search of the bar: `groups` of `defineSearchGroup`),
+  `ApplicantProfileView` (the profile of an applicant; events `openFile(key)` and
+  `downloadFolder`), `ErrorPage` (the `Error` route), `FilePreviewDialog` and `FileButton`.
+- **Texts** — once, in a boot file: `app.use(AtsigUi, { labels: createUiLabels(i18n.global) })`.
+  `createUiLabels` builds the `UiLabels` (`errorText`, `retry`, `pageLoad`, `list`, `shell`
+  and the groups `filePreview`, `search`, `errorPage`, `applicantProfile`, `enumLabel`) from
+  the messages of the app, with the keys below; or give a `UiLabels` by hand. A component
+  without its texts fails with a message that says so.
+
+  | Group                    | Keys of the app                                                                                                                                                                                                                                         |
+  | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `errorText`, `errorPage` | `common.errors.*` (`bad_request` … `unknown`), `common.error_page.nothing_here`, `common.error_page.home`                                                                                                                                               |
+  | `retry`, `pageLoad`      | `common.retry`, `common.page_load.*`, `common.menu.dashboard` (the link home)                                                                                                                                                                           |
+  | `list`                   | `common.list.*` (`results` with the plural: `"{count} a                                                                                                                                                                                                 | {count} b"`) |
+  | `shell`                  | `common.menu.open`, `.expand`, `.collapse`, `.login`                                                                                                                                                                                                    |
+  | `search`                 | `common.search.placeholder`, `.loading`, `.failed`, `common.list.empty`                                                                                                                                                                                 |
+  | `filePreview`            | `common.file_preview`, `common.list.close_preview`                                                                                                                                                                                                      |
+  | `applicantProfile`       | `applicant.*` (`photo`, `cv`, `folder`, `details`, `email`, `phone`, `birth`, `gender`, `nationalities`, `id_number`, `sections.*`, `none`, `grade`, `dissertation`, `dissertation_file`, `file`, `score`, `now`, `expires`, `no_expiry`, `credential`) |
+  | `enumLabel`              | `enums.<name>.<key>` (see `useEnumLabels`)                                                                                                                                                                                                              |
+
 - **Design** — `import '@atsig/frontend-core/ui.css'` (in the `css` of `quasar.config`,
   after Quasar's, before the app's own) and, in `src/css/quasar.variables.scss`,
   `@forward '@atsig/frontend-core/scss/variables';` (the palette: Quasar builds its
   colours from it). The app brings the font (Manrope) and lists
-  `@atsig/frontend-core/ui` in `optimizeDeps.include`.
+  `@atsig/frontend-core/ui` in `optimizeDeps.include`. The CSS also has what the components
+  use: `.sig-global-search`, `.sig-item-row`, `.sig-document`, `.sig-file-preview`,
+  `.sig-error-status`.
 
 ### `@atsig/frontend-core/quasar`
 
 What needs Quasar (an optional peer dependency): `useFilePreview()` — `openFile(url)`
 shows a file in a dialog (`iframeUrl`, `previewDialog`), or in a new tab on a phone
 (with `noopener`: a signed URL gets no access to the page); `openBlob(blob)`,
-`closePreview()`. `useFileUpload({ maxSizeMB?, allowedExtensions?, messages })` — the
+`closePreview()`. `notifyApiError(t)` — the `onError` of `createApiClient` as a toast. `useFileUpload({ maxSizeMB?, allowedExtensions?, messages })` — the
 limits of a `q-file` (`maxSizeBytes`, `acceptString`), `handleRejected` for its
 `@rejected` and `validateFile(file)`, each with a message of the app
 (`messages.tooLarge(name, size)`, `messages.wrongType(name)`).
@@ -154,6 +194,10 @@ optional peer dependency):
   QTable over the URL. The data come from a query keyed by `params`.
 - `usePreview(param?)` — the row of a list open in its preview, kept in the URL
   (`?preview=<id>`): `id`, `open(id, extra?)` (the same row again closes it), `close()`.
+- `useErrorPage(error)` — a page that could not load its main data is replaced by the
+  `Error` route (a route named `Error` with `params.catchAll`, showing `ErrorPage`), at the
+  same address, with `?status=` in the query; `resolveErrorPage(query)` is what the page
+  reads (`?status=<n>`, or `?reason=forbidden` from a guard).
 
 ### `atsig-gen-types`
 

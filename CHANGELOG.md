@@ -3,6 +3,62 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.3.0
+
+What the secretary and the evaluator both had, a copy in each app. A release for the apps
+to replace their copies; an app that does not adopt a piece is not affected.
+
+### Added
+
+- **`/ui` components:** `GlobalSearch` (the search of the bar: slot `search` of `AppShell`;
+  `SearchGroup`, `defineSearchGroup`), `ApplicantProfileView` (the whole profile of an
+  applicant, only shows: events `openFile(key)` and `downloadFolder`), `ErrorPage`,
+  `FilePreviewDialog` (a file in a dialog, with `useFilePreview`) and `FileButton`.
+- **Texts of the components:** `createUiLabels(i18n)` builds the whole `UiLabels` from the
+  messages of the app (the keys are in the README), so a boot file is one line. `UiLabels`
+  has new optional groups: `filePreview`, `search`, `errorPage`, `applicantProfile`
+  (`ApplicantProfileLabels`) and `enumLabel`; `useUiLabelGroup(group)` reads one (a
+  component without its group fails with a message that says so).
+- **Design** (`ui.css`): `.sig-global-search` (the pill of the search on the bar),
+  `.sig-item-row`, `.sig-document` (with `--highlight`), `.sig-file-preview`,
+  `.sig-error-status` / `.sig-error-message`.
+- **`/vue`:** `useGlobalSearch(groups, { minLength })` (only the answer of the latest term is
+  kept, what one group found shows when another failed, `failed` only when all did),
+  `useApplicationStatus(i18n)` and `useCallStatus(i18n, { prefix })` (the label of the app,
+  the colour of the palette), and `createKeycloakSession(keycloak, { silentCheckSsoRedirectUri })`:
+  the session of a single-page app (check-sso without a login page, the login with the whole
+  URL, the renewal of the token, one logout for several 401) with `apiHooks` for
+  `createApiClient`. The `keycloak-js` of the app is passed in: the core does not depend on it.
+- **`/router`:** `useErrorPage(error)` (the page that could not load its data becomes the
+  `Error` route, with the status in its query) and `resolveErrorPage(query)`.
+- **`/quasar`:** `notifyApiError(t)`, the `onError` of `createApiClient` as a toast.
+- **Main entry:** `webUrl(value)` (only http/https with a host), `ApplicantProfileData`,
+  `applicantProfileLinks(profile)`, `phoneDigits(phone)`.
+
+### Changed
+
+- The components of `/ui` import the core by its name and the build leaves it out of the bundle
+  (`@atsig/frontend-core`, `/vue`, `/router`), so there is one copy of `ApiError` in the page.
+- Tests: the core is resolved from the source (`vitest.config.ts`).
+
+### Upgrade notes
+
+- Nothing changes for an app that does not use these pieces. `UiLabels` only gained optional
+  groups, so an existing `app.use(AtsigUi, { labels })` still type-checks.
+- **Replacing the copies (secretary, evaluator):** `FileButton`, `FilePreviewDialog`,
+  `GlobalSearch` (with its CSS), `ApplicantProfile` (a page of `ApplicantProfileView`),
+  `ErrorPage`, `useApplicationStatus`, `useCallStatus`, `utils/links.ts`, `utils/keycloak.ts` and
+  the glue of `utils/api.ts`, and the `.sig-item-row` / `.sig-document` / `.sig-global-search`
+  rules of `app.scss`. `boot/ui.ts` becomes `app.use(AtsigUi, { labels: createUiLabels(i18n.global) })`.
+- **Keys of the messages that `createUiLabels` reads** (the README has the list): the ones that
+  differed between the apps are `common.error_page.nothing_here` / `common.error_page.home`
+  (the evaluator had `error_page.*`), `common.file_preview` and `common.search.*`. The
+  `applicant.*` messages of the profile are read by the core, so the app's eslint
+  `no-unused-keys` needs `'/^applicant\\./'` among its dynamic keys.
+- `ErrorPage` and `useErrorPage` need a route named `Error` that takes `params.catchAll`; the
+  guard of a role the user does not have sends to it with `?reason=forbidden`.
+- `ApplicationDocumentsList` and the shared eslint/prettier config are NOT in this release.
+
 ## 0.2.0
 
 ### Added
