@@ -21,7 +21,16 @@ export default defineConfig({
       cssFileName: 'style',
     },
     rollupOptions: {
-      external: ['vue', 'vue-router', 'quasar', '@tanstack/vue-query', 'axios', /^quasar\//],
+      // The core itself is not bundled either: the app has one copy of `ApiError` and the rest
+      external: [
+        'vue',
+        'vue-router',
+        'quasar',
+        '@tanstack/vue-query',
+        'axios',
+        /^quasar\//,
+        /^@atsig\/frontend-core(\/|$)/,
+      ],
     },
   },
 })

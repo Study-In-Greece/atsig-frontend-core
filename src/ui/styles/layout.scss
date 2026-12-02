@@ -304,3 +304,37 @@
     justify-content: center;
   }
 }
+
+// The search on the navy bar: a translucent pill, white text
+.sig-global-search {
+  .q-field__control {
+    height: 40px;
+    min-height: 40px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+
+    &::before {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+  }
+
+  .q-field--outlined:hover .q-field__control::before {
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .q-field--outlined.q-field--highlighted .q-field__control::after {
+    border-color: var(--q-info);
+  }
+
+  .q-field__native,
+  .q-field__native::placeholder,
+  .q-field__prepend,
+  .q-field__append,
+  .q-field__marginal {
+    color: #fff;
+  }
+
+  .q-field__native::placeholder {
+    opacity: 0.75;
+  }
+}

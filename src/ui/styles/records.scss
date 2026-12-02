@@ -83,3 +83,51 @@
 .sig-rounded {
   border-radius: var(--sig-radius-lg);
 }
+
+// --- Rows of a record ---
+
+// A record of a list inside a page or a card (an address, a degree, a requirement of a
+// call, a document): a bordered row
+.sig-item-row {
+  gap: 8px;
+  border: 1px solid var(--sig-border);
+  border-radius: var(--sig-radius-lg);
+  padding: 10px;
+  background: var(--sig-surface);
+}
+
+// A document of an application inside its requirement; highlighted when an email link
+// points to it
+.sig-document {
+  gap: 8px;
+  padding: 2px 4px;
+  border-radius: var(--sig-radius);
+
+  &--highlight {
+    background: #fff4c2;
+    box-shadow: 0 0 0 1px #e0c45c;
+  }
+}
+
+// The dialog of a file (FilePreviewDialog)
+.sig-file-preview {
+  width: 700px;
+  max-width: 80vw;
+}
+
+.sig-file-preview__frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+// The page of an error (ErrorPage)
+.sig-error-status {
+  font-size: 30vh;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sig-error-message {
+  opacity: 0.6;
+}
