@@ -110,15 +110,38 @@
 }
 
 // The dialog of a file (FilePreviewDialog)
-.sig-file-preview {
-  width: 700px;
-  max-width: 80vw;
+// Under .q-dialog__inner: Quasar limits a dialog to 560px (`.q-dialog__inner--minimized > div`),
+// which a rule on the class alone would not win over
+.q-dialog__inner > .sig-file-preview {
+  max-width: 92vw;
+  max-height: calc(100vh - 48px);
+}
+
+// A document (a PDF): almost the whole screen
+.q-dialog__inner > .sig-file-preview--document {
+  width: min(1200px, 92vw);
+  height: calc(100vh - 48px);
+}
+
+// An image: the size of the image, up to the screen, never stretched or cut
+.q-dialog__inner > .sig-file-preview--image {
+  width: auto;
+  min-width: min(360px, 92vw);
 }
 
 .sig-file-preview__frame {
   width: 100%;
   height: 100%;
   border: none;
+}
+
+.sig-file-preview__image {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  // The dialog without its bar
+  max-height: calc(100vh - 48px - 56px);
+  object-fit: contain;
 }
 
 // The page of an error (ErrorPage)
