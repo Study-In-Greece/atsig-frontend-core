@@ -5,6 +5,7 @@ import { defineConfig } from 'tsup'
 export default defineConfig({
   entry: {
     index: 'src/index.ts',
+    shared: 'src/shared.ts',
     'vue/index': 'src/vue/index.ts',
     'router/index': 'src/router/index.ts',
     'quasar/index': 'src/quasar/index.ts',

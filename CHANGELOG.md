@@ -3,6 +3,29 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.4.0
+
+For the admin (React), which can now use the core.
+
+### Added
+
+- **`@atsig/frontend-core/shared`:** what needs no framework and no other package: roles,
+  safe redirects, the enums of the APIs and their keys, `ApiRead`, programme types,
+  academic years, pagination types, upload limits, links and the profile of an applicant.
+
+### Changed
+
+- `vue` and `axios` are **optional** peer dependencies, and `@tanstack/vue-query` is **no
+  longer declared** as one: even as an optional peer, npm resolved it through its own
+  optional peers (`vue` 2) and failed to install the core in an app without Vue. The main
+  entry, `/vue`, `/router`, `/quasar` and `/ui` need all three as before.
+
+### Upgrade notes
+
+- The main entry exports exactly what it did: nothing to change in an import.
+- A Vue app must list `vue`, `axios` and `@tanstack/vue-query` (`^5`) in its own
+  `dependencies` (the three frontends already do): npm does not install them for it.
+
 ## 0.3.1
 
 ### Fixed

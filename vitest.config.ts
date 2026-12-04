@@ -10,6 +10,7 @@ const src = (path: string) => fileURLToPath(new URL(`./src/${path}`, import.meta
 export default defineConfig({
   resolve: {
     alias: [
+      { find: /^@atsig\/frontend-core\/shared$/, replacement: src('shared.ts') },
       { find: /^@atsig\/frontend-core\/vue$/, replacement: src('vue/index.ts') },
       { find: /^@atsig\/frontend-core\/router$/, replacement: src('router/index.ts') },
       { find: /^@atsig\/frontend-core\/quasar$/, replacement: src('quasar/index.ts') },
