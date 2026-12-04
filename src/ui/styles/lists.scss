@@ -105,6 +105,12 @@
   }
 }
 
+// "No records" under a table (any table, also one without .sig-table)
+.q-table__bottom--nodata,
+.sig-table .q-table__bottom--nodata {
+  font-size: 15px;
+}
+
 // A short value that must stay on one line (a date, a number)
 .sig-table .sig-table__nowrap {
   white-space: nowrap;

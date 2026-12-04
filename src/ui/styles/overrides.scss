@@ -1,5 +1,12 @@
 @use '../../../scss/variables' as *;
 
+// The sizes of the fields: Quasar shows the label of a filled field at about 11px, a
+// hint at 11px (dense) and a dense field 40px high.
+$label-scale: 0.87; // of 15px: 13px
+$bottom-size: 13px;
+$dense-height: 46px;
+$dense-top: 20px; // the room of the label above the value
+
 // The look of Quasar's components across the app, old pages included: fields, buttons,
 // cards, badges, every menu and dropdown, tabs.
 
@@ -53,8 +60,119 @@
   color: var(--sig-text);
 }
 
+// The hint, the error and the counter
+.q-field__bottom,
+.q-field--dense .q-field__bottom {
+  font-size: $bottom-size;
+  line-height: 1.3;
+}
+
+// Only the light selector: an error keeps its red
 .q-field__bottom {
   color: var(--sig-muted);
+}
+
+// The label of a field that has a value (the wider max-width keeps a long label inside
+// the frame at the new size)
+.q-field--dense .q-field__label {
+  font-size: 15px;
+}
+
+.q-field--float .q-field__label {
+  max-width: 115%;
+  transform: translateY(-40%) scale($label-scale);
+}
+
+.q-field--dense.q-field--float .q-field__label,
+.q-field--dense
+  .q-field__label:has(
+    + :is(.q-field__native, .q-field__input):is(
+        :autofill,
+        [type='color'],
+        [type='date'],
+        [type='datetime-local'],
+        [type='month'],
+        [type='time'],
+        [type='week']
+      )
+  ) {
+  max-width: 115%;
+  transform: translateY(-40%) scale($label-scale);
+}
+
+// Dense outlined fields with more room. `:where` keeps these rules as light as those of
+// Quasar, so the search of a list and of the top bar (their own heights) still win.
+.q-field--dense:where(.q-field--outlined) {
+  .q-field__control,
+  .q-field__marginal {
+    height: $dense-height;
+  }
+
+  .q-field__label {
+    top: 13px;
+  }
+
+  &.q-field--labeled {
+    .q-field__native,
+    .q-field__prefix,
+    .q-field__suffix {
+      padding-top: $dense-top;
+    }
+  }
+
+  // A field that grows with its content (a multiple select)
+  &.q-field--auto-height {
+    .q-field__control {
+      height: auto;
+    }
+
+    .q-field__control,
+    .q-field__native {
+      min-height: $dense-height;
+    }
+
+    &.q-field--labeled {
+      .q-field__control-container {
+        padding-top: $dense-top;
+      }
+
+      .q-field__shadow {
+        top: $dense-top;
+      }
+
+      .q-field__native {
+        min-height: 24px;
+        padding-top: 0;
+      }
+    }
+  }
+
+  &.q-textarea {
+    .q-field__control {
+      height: auto;
+      min-height: $dense-height;
+    }
+
+    .q-field__native {
+      min-height: $dense-height;
+      padding-top: 12px;
+    }
+
+    &.q-field--labeled {
+      .q-field__control-container {
+        padding-top: $dense-top;
+      }
+
+      .q-field__shadow {
+        top: $dense-top;
+      }
+
+      .q-field__native {
+        min-height: 24px;
+        padding-top: 3px;
+      }
+    }
+  }
 }
 
 // Chips (topics, languages, countries): room around the text, a medium weight
@@ -67,14 +185,15 @@
   padding: 4px 12px;
 }
 
-// The chips of a multiple select keep the size of the field
+// The chips of a multiple select: room inside and between them, also on a new line
 .q-field .q-chip {
   background: var(--sig-soft);
   color: var(--q-primary);
   border-radius: 999px;
   font-weight: 600;
-  height: 1.5em;
-  padding: 0 0.4em;
+  height: 1.75em;
+  padding: 0 0.6em;
+  margin: 2px 6px 2px 0;
 }
 
 // --- Buttons, cards, dialogs, table headers, badges ---
