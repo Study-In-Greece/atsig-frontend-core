@@ -3,6 +3,26 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.4.1
+
+The sizes of the fields and of the empty tables (`ui.css`). Only styles.
+
+### Changed
+
+- The label of a field that has a value and the hint, error and counter under a field are
+  13px (Quasar showed them at about 11px).
+- Dense outlined fields are 46px high (40px before). The search of a list (`.sig-search`)
+  and of the top bar keep their heights.
+- The chips of a multiple select have more room inside and between them.
+- The "no records" message under a table is 15px.
+
+### Upgrade notes
+
+- What an app lines up with a dense field must follow its new height (a button beside it,
+  `height: 40px` becomes `46px`), and a dense field that stays next to something lower
+  needs its own height.
+- An app that overrides the label of a filled field can drop that rule.
+
 ## 0.4.0
 
 For the admin (React), which can now use the core.

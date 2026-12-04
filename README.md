@@ -177,7 +177,8 @@ and the menu) vue-router. The components are built (`dist/ui`), not compiled by 
   colours from it). The app brings the font (Manrope) and lists
   `@atsig/frontend-core/ui` in `optimizeDeps.include`. The CSS also has what the components
   use: `.sig-global-search`, `.sig-item-row`, `.sig-document`, `.sig-file-preview`,
-  `.sig-error-status`.
+  `.sig-error-status`. It sets the sizes of Quasar's fields too: 13px for the label of a
+  filled field and for hints and errors, 46px for a dense outlined field.
 
 ### `@atsig/frontend-core/quasar`
 
