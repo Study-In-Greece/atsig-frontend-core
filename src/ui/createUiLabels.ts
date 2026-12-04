@@ -20,7 +20,7 @@ export interface UiLabelsI18n {
  *
  * The keys it reads (the README has them with their texts): `common.retry`,
  * `common.page_load.*`, `common.list.*`, `common.menu.*`, `common.search.*`,
- * `common.file_preview`, `common.error_page.*`, `common.errors.*` (also for the messages
+ * `common.file_preview`, `common.profile.*`, `common.error_page.*`, `common.errors.*` (also for the messages
  * of the API errors), `applicant.*` and `enums.*` (see `useEnumLabels`).
  */
 export function createUiLabels(i18n: UiLabelsI18n): UiLabels {
@@ -100,6 +100,18 @@ export function createUiLabels(i18n: UiLabelsI18n): UiLabels {
       expires: (date) => named('applicant.expires', { date }),
       noExpiry: t('applicant.no_expiry'),
       credential: t('applicant.credential'),
+    },
+    profile: {
+      title: t('common.profile.personal'),
+      firstName: t('common.profile.first_name'),
+      lastName: t('common.profile.last_name'),
+      email: t('common.profile.email'),
+      emailReadonly: t('common.profile.email_readonly'),
+      nameRequired: t('common.profile.name_required'),
+      updated: t('common.profile.updated'),
+      edit: t('common.profile.edit'),
+      cancel: t('common.profile.cancel'),
+      save: t('common.profile.save'),
     },
     enumLabel: (name, value) => enumLabels.label(name, value),
   }

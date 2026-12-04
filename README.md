@@ -150,13 +150,14 @@ and the menu) vue-router. The components are built (`dist/ui`), not compiled by 
   `DataTable` (`DataColumn`: `link`, `required`; paged by the server through
   `v-model:pagination`, or `local` with `filter` for a list the app has whole),
   `PreviewPanel`, `ListSearch`, `FilterChip`, `ViewTabs`, `ActionMenu`, `RecordLayout`,
-  `RecordCard`, `GlobalSearch` (the search of the bar: `groups` of `defineSearchGroup`),
+  `RecordCard`, `ProfileHeader` and `ProfileNamesCard` (the profile of the signed-in user:
+  who they are, and the change of their names with `save`), `GlobalSearch` (the search of the bar: `groups` of `defineSearchGroup`),
   `ApplicantProfileView` (the profile of an applicant; events `openFile(key)` and
   `downloadFolder`), `ErrorPage` (the `Error` route), `FilePreviewDialog` (a document fills almost the whole screen, an image keeps its
   proportions) and `FileButton`.
 - **Texts** — once, in a boot file: `app.use(AtsigUi, { labels: createUiLabels(i18n.global) })`.
   `createUiLabels` builds the `UiLabels` (`errorText`, `retry`, `pageLoad`, `list`, `shell`
-  and the groups `filePreview`, `search`, `errorPage`, `applicantProfile`, `enumLabel`) from
+  and the groups `filePreview`, `search`, `errorPage`, `applicantProfile`, `profile`, `enumLabel`) from
   the messages of the app, with the keys below; or give a `UiLabels` by hand. A component
   without its texts fails with a message that says so.
 
@@ -169,6 +170,7 @@ and the menu) vue-router. The components are built (`dist/ui`), not compiled by 
   | `search`                 | `common.search.placeholder`, `.loading`, `.failed`, `common.list.empty`                                                                                                                                                                                 |
   | `filePreview`            | `common.file_preview`, `common.list.close_preview`                                                                                                                                                                                                      |
   | `applicantProfile`       | `applicant.*` (`photo`, `cv`, `folder`, `details`, `email`, `phone`, `birth`, `gender`, `nationalities`, `id_number`, `sections.*`, `none`, `grade`, `dissertation`, `dissertation_file`, `file`, `score`, `now`, `expires`, `no_expiry`, `credential`) |
+  | `profile`                | `common.profile.*` (`personal`, `first_name`, `last_name`, `email`, `email_readonly`, `name_required`, `updated`, `edit`, `cancel`, `save`)                                                                                                             |
   | `enumLabel`              | `enums.<name>.<key>` (see `useEnumLabels`)                                                                                                                                                                                                              |
 
 - **Design** — `import '@atsig/frontend-core/ui.css'` (in the `css` of `quasar.config`,

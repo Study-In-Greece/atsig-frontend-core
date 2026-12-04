@@ -62,6 +62,19 @@ export interface UiLabels {
   }
   /** The profile of an applicant (ApplicantProfileView) */
   applicantProfile?: ApplicantProfileLabels
+  /** The details of the signed-in user (ProfileNamesCard) */
+  profile?: {
+    title: string
+    firstName: string
+    lastName: string
+    email: string
+    emailReadonly: string
+    nameRequired: string
+    updated: string
+    edit: string
+    cancel: string
+    save: string
+  }
   /** The label of a value of an API enum (see `useEnumLabels`) */
   enumLabel?: (name: EnumName, value: string | null | undefined) => string
 }
@@ -118,7 +131,8 @@ export function useUiLabels(): UiLabels {
   return labels
 }
 
-type LabelGroup = 'filePreview' | 'search' | 'errorPage' | 'applicantProfile' | 'enumLabel'
+type LabelGroup =
+  'filePreview' | 'search' | 'errorPage' | 'applicantProfile' | 'profile' | 'enumLabel'
 
 /** One of the optional groups of the texts (a component calls it in its setup) */
 export function useUiLabelGroup<K extends LabelGroup>(group: K): NonNullable<UiLabels[K]> {

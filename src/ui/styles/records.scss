@@ -154,3 +154,58 @@
 .sig-error-message {
   opacity: 0.6;
 }
+
+// --- The profile of the signed-in user (ProfileHeader) ---
+
+// Who the user is: a band of one colour, the initials over its edge, the name and the roles
+.sig-profile-hero {
+  overflow: hidden;
+}
+
+.sig-profile-hero__band {
+  height: 88px;
+  background: var(--q-info);
+}
+
+.sig-profile-hero__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 20px;
+  padding: 0 24px 20px;
+}
+
+.sig-profile-hero__avatar {
+  margin-top: -44px;
+  // A ring and not a border: a border would push the initials off the centre
+  box-shadow: 0 0 0 4px var(--sig-surface);
+  font-weight: 700;
+}
+
+.sig-profile-hero__who {
+  flex: 1;
+  min-width: 200px;
+  padding-top: 12px;
+}
+
+.sig-profile-hero__name {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.sig-profile-hero__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sig-profile-hero__role {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--sig-soft);
+  color: var(--q-primary);
+  font-size: 13px;
+  font-weight: 700;
+}

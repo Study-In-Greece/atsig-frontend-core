@@ -52,6 +52,12 @@ describe('createUiLabels', () => {
     expect(labels.applicantProfile?.expires('3 Μαρ 2027')).toBe('Λήγει 3 Μαρ 2027')
   })
 
+  it('reads the texts of the profile from common.profile', () => {
+    expect(labels.profile?.title).toBe('common.profile.personal')
+    expect(labels.profile?.emailReadonly).toBe('common.profile.email_readonly')
+    expect(labels.profile?.save).toBe('common.profile.save')
+  })
+
   it('has the message of an API error and the label of an enum value', () => {
     expect(labels.errorText(new ApiError('not_found'))).toBe('Δεν βρέθηκε')
     expect(labels.enumLabel?.('gender', 'Male')).toBe('Άνδρας')
