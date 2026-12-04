@@ -3,6 +3,26 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.5.0
+
+The profile of the signed-in user, which the secretary and evaluator apps had each their
+own copy of.
+
+### Added
+
+- `/ui`: `ProfileHeader` (band, initials, name, email, roles) and `ProfileNamesCard` (the
+  personal details, with the change of the names through `save`), with their styles in
+  `ui.css`; `profileInitials`, `trimNames` and the type `ProfileNames`.
+- `UiLabels` has the optional group `profile`, which `createUiLabels` reads from
+  `common.profile.*`.
+
+### Upgrade notes
+
+- An app that uses `ProfileNamesCard` needs the messages `common.profile.*` (see the
+  README) and the Notify plugin of Quasar.
+- An app that had its own `.sig-profile-hero*` styles drops them.
+- Apps that do not use these components have nothing to change.
+
 ## 0.4.1
 
 The sizes of the fields and of the empty tables (`ui.css`). Only styles.
