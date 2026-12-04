@@ -1,6 +1,7 @@
 # atsig-frontend-core
 
-The shared infrastructure of the AtSiG Vue frontends (applicant, secretary, evaluator):
+The shared infrastructure of the AtSiG Vue frontends (applicant, secretary, evaluator),
+and, through `/shared`, of the admin (React):
 the API client and its errors, roles, safe redirects, the TanStack Query defaults, the
 enums of the APIs, the URL query of the lists, a few composables, the generator of
 the API types, and the Vue components and the design of the apps (`/ui`). Only what is
@@ -9,14 +10,23 @@ needed by more than one frontend and already proven in one of them.
 ## Install
 
 ```json
-"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.3.1"
+"@atsig/frontend-core": "github:Study-In-Greece/atsig-frontend-core#0.4.0"
 ```
 
-npm builds the package on install (`prepare`). Peer dependencies: `axios ^1.13`,
-`vue ^3.5`, `@tanstack/vue-query ^5`, and `vue-router ^4.4 || ^5` for `/router`. Tags have no `v` prefix; an upgrade is a new tag in
+npm builds the package on install (`prepare`). A Vue app lists in its own dependencies
+`axios ^1.13`, `vue ^3.5`, `@tanstack/vue-query ^5`, and `vue-router ^4.4 || ^5` for
+`/router` (optional peers; `@tanstack/vue-query` is not declared as one, see the changelog
+of 0.4.0). An app without Vue (the admin) imports only
+`/shared` and uses `atsig-gen-types`. Tags have no `v` prefix; an upgrade is a new tag in
 the dependency of each frontend (one release, one bump per repo).
 
 ## What's inside
+
+### `@atsig/frontend-core/shared`
+
+What needs no framework and no other package: roles, redirects, the enums and their keys,
+`ApiRead`, programme types, academic years, pagination, upload limits, links and the
+profile of an applicant. The main entry exports all of it too.
 
 ### `@atsig/frontend-core`
 
