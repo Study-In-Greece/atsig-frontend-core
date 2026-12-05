@@ -53,9 +53,9 @@ a {
 
 // The name of a record (a programme) at the top of its left column
 .sig-record-title {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 32px;
+  line-height: 28px;
   letter-spacing: -0.01em;
   margin: 0 0 4px;
   color: var(--sig-text);
@@ -127,6 +127,8 @@ a {
   dd {
     margin: 2px 0 12px;
     font-size: 16px;
+    // Heavier than a text, so that the value stands out from its label
+    font-weight: 600;
     line-height: 24px;
     overflow-wrap: anywhere;
     // Its width comes from the card, never from its text: a long value (a URL that

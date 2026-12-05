@@ -9,6 +9,11 @@
   gap: 16px;
   align-items: start;
 
+  // A wide screen gives the left column (the name, the email) some more room
+  @media (min-width: 1440px) {
+    grid-template-columns: 320px minmax(0, 1fr) 280px;
+  }
+
   @media (max-width: 1279px) {
     grid-template-columns: 280px minmax(0, 1fr);
     grid-template-areas: 'left main' 'left right';
@@ -38,6 +43,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  // A long word (an email, a link) wraps instead of leaving its card
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .sig-record-card {
