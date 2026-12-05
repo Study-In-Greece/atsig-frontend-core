@@ -23,6 +23,8 @@ export {
 } from './AppShell.vue'
 export { default as DataTable, type DataColumn } from './DataTable.vue'
 export { default as ApplicantProfileView } from './ApplicantProfileView.vue'
+export { splitEmail } from './email'
+export { default as EmailLink } from './EmailLink.vue'
 export { default as ErrorPage } from './ErrorPage.vue'
 export { default as FileButton } from './FileButton.vue'
 export { default as FilePreviewDialog } from './FilePreviewDialog.vue'

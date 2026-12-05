@@ -49,7 +49,7 @@
       <dl class="sig-facts">
         <dt>{{ labels.email }}</dt>
         <dd>
-          <a :href="`mailto:${profile.email}`" class="sig-link">{{ profile.email }}</a>
+          <EmailLink :email="profile.email" />
         </dd>
         <dt>{{ labels.phone }}</dt>
         <dd>
@@ -262,6 +262,7 @@ import {
 import { useDateFormat } from '@atsig/frontend-core/vue'
 import { computed } from 'vue'
 
+import EmailLink from './EmailLink.vue'
 import FileButton from './FileButton.vue'
 import { useUiLabelGroup } from './labels'
 
