@@ -154,7 +154,7 @@ and the menu) vue-router. The components are built (`dist/ui`), not compiled by 
   who they are, and the change of their names with `save`), `GlobalSearch` (the search of the bar: `groups` of `defineSearchGroup`),
   `ApplicantProfileView` (the profile of an applicant; events `openFile(key)` and
   `downloadFolder`), `ErrorPage` (the `Error` route), `FilePreviewDialog` (a document fills almost the whole screen, an image keeps its
-  proportions) and `FileButton`.
+  proportions), `FileButton` and `EmailLink` (an email that wraps before its "@").
 - **Texts** — once, in a boot file: `app.use(AtsigUi, { labels: createUiLabels(i18n.global) })`.
   `createUiLabels` builds the `UiLabels` (`errorText`, `retry`, `pageLoad`, `list`, `shell`
   and the groups `filePreview`, `search`, `errorPage`, `applicantProfile`, `profile`, `enumLabel`) from

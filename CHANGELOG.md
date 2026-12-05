@@ -3,6 +3,30 @@
 Tags have no `v` prefix. The frontends pin a tag in their `package.json`
 (`github:Study-In-Greece/atsig-frontend-core#<tag>`).
 
+## 0.6.0
+
+The record pages: long names and emails stay inside their cards.
+
+### Added
+
+- `/ui`: `EmailLink` (an email as a `mailto:` link that wraps before its "@") and
+  `splitEmail`.
+
+### Changed
+
+- `RecordLayout`: from 1440px the left column is 320px (280px below); long words wrap
+  inside the side columns.
+- `.sig-record-title` is 20px (was 24px).
+- The values of `.sig-facts` (`dd`) are semibold, to stand out from their labels.
+- `ApplicantProfileView` shows the email with `EmailLink`.
+
+### Upgrade notes
+
+- The changes of the styles apply with no change in an app.
+- An app uses `EmailLink` where it showed an email as its own `mailto:` link in a narrow
+  card.
+- Apps that do not use `/ui` have nothing to change.
+
 ## 0.5.0
 
 The profile of the signed-in user, which the secretary and evaluator apps had each their
